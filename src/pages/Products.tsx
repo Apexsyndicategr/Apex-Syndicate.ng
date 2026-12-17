@@ -9,6 +9,7 @@ import {
   Gamepad,
 } from 'lucide-react';
 import { NaijaLifeWarningModal } from '../components/NaijaLifeWarningModal';
+import { NAIJA_LIFE_RELEASE_DATE, XavoraLogoMark, getNaijaLifeDisplayName } from '../lib/brand';
 
 interface ProductsProps {
   products: Product[];
@@ -150,10 +151,10 @@ export const Products: React.FC<ProductsProps> = ({
                         onClick={() => setSelectedProductDetails(prod)}
                         className="text-xl font-bold text-white hover:text-[#FF5500] transition-colors cursor-pointer"
                       >
-                        {prod.name}
+                        {prod.id === 'naija-life' ? getNaijaLifeDisplayName() : prod.name}
                       </h3>
                       <div className="text-xs text-zinc-500 mt-1 font-mono">
-                        Release: {prod.releaseDate}
+                        Release: {prod.id === 'naija-life' ? NAIJA_LIFE_RELEASE_DATE : prod.releaseDate}
                       </div>
                     </div>
 
@@ -295,12 +296,31 @@ export const Products: React.FC<ProductsProps> = ({
                 {selectedProductDetails.category} · {selectedProductDetails.version}
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                {selectedProductDetails.name}
+                {selectedProductDetails.id === 'naija-life'
+                  ? getNaijaLifeDisplayName()
+                  : selectedProductDetails.name}
               </h2>
               <p className="text-sm text-zinc-400 leading-relaxed">
                 {selectedProductDetails.fullDescription}
               </p>
             </div>
+
+            {selectedProductDetails.id === 'naija-life' && (
+              <div className="p-4 rounded-xl bg-[#09090b] border border-white/[0.08] flex items-center gap-4">
+                <XavoraLogoMark size="md" />
+                <div className="space-y-0.5">
+                  <div className="text-xs font-mono text-[#FF5500] font-semibold">
+                    Full Release: {NAIJA_LIFE_RELEASE_DATE}
+                  </div>
+                  <div className="text-sm font-bold text-white">
+                    Evolves into Xavora on Launch Day
+                  </div>
+                  <p className="text-xs text-zinc-400">
+                    Called Naija Life during Early Access; the game rebrands to Xavora with a redesigned map on {NAIJA_LIFE_RELEASE_DATE}.
+                  </p>
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-white/[0.08]">
               <div className="space-y-3">

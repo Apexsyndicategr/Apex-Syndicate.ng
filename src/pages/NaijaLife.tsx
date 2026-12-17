@@ -11,8 +11,15 @@ import {
   Play,
   ArrowRight,
   Check,
+  Calendar,
 } from 'lucide-react';
 import { NaijaLifeWarningModal } from '../components/NaijaLifeWarningModal';
+import {
+  NAIJA_LIFE_RELEASE_DATE,
+  XavoraLogoMark,
+  getNaijaLifeDisplayName,
+  isXavoraRebrandLive,
+} from '../lib/brand';
 
 interface NaijaLifeProps {
   product?: Product | null;
@@ -118,6 +125,9 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
   const resolvedGameUrl =
     settings?.naijaLifeGameUrl || product?.externalUrl || 'https://naijalife-rpg.vercel.app';
 
+  const gameTitle = getNaijaLifeDisplayName();
+  const rebrandLive = isXavoraRebrandLive();
+
   return (
     <div className="space-y-20 pb-24">
       {/* ========================================================
@@ -126,14 +136,22 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
       <section className="pt-12 sm:pt-16 pb-12 border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl mx-auto text-center space-y-5">
-            <div className="text-xs font-mono text-zinc-400 flex items-center justify-center gap-2">
+            <div className="text-xs font-mono text-zinc-400 flex flex-wrap items-center justify-center gap-2">
               <span className="text-[#FF5500] font-semibold">Apex Syndicate Games</span>
               <span aria-hidden="true">·</span>
               <span>Early Access Web Demo</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-white">Release: {NAIJA_LIFE_RELEASE_DATE}</span>
             </div>
 
             <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold text-white tracking-tight leading-[1.02]">
-              NAIJA <span className="text-[#FF5500]">LIFE</span>
+              {rebrandLive ? (
+                <span className="text-white">XAVORA</span>
+              ) : (
+                <>
+                  NAIJA <span className="text-[#FF5500]">LIFE</span>
+                </>
+              )}
             </h1>
 
             <p className="text-base sm:text-xl font-semibold text-zinc-200 tracking-wide uppercase font-mono">
@@ -170,7 +188,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
             </div>
 
             <div className="text-xs font-mono text-zinc-500">
-              Web Browser Alpha Build · PC Recommended · Mobile In Optimization
+              Full Release: <span className="text-zinc-300">{NAIJA_LIFE_RELEASE_DATE}</span> · Web Browser Alpha · PC Recommended
             </div>
           </div>
 
@@ -227,6 +245,35 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          OFFICIAL RELEASE DATE & XAVORA EVOLUTION SECTION
+         ======================================================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-[#111114] border border-white/[0.08] p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <XavoraLogoMark size="xl" />
+            <div className="space-y-2 max-w-xl">
+              <div className="text-xs font-mono text-[#FF5500] font-semibold uppercase tracking-wider flex items-center gap-2">
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Official Release Date · {NAIJA_LIFE_RELEASE_DATE}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Naija Life Becomes <span className="text-zinc-300">Xavora</span> on {NAIJA_LIFE_RELEASE_DATE}
+              </h2>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                During Early Access, the title continues under the name <strong className="text-white">Naija Life</strong>. On launch day—<strong className="text-white">{NAIJA_LIFE_RELEASE_DATE}</strong>—the full release debuts with a redesigned map and officially transitions to its new identity: <strong className="text-white">Xavora</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div className="shrink-0 w-full md:w-auto rounded-xl bg-[#09090b] border border-white/[0.08] px-5 py-4 font-mono space-y-1">
+            <div className="text-[11px] text-zinc-500 uppercase tracking-wider">Launch Identity</div>
+            <div className="text-lg font-bold text-white">Xavora</div>
+            <div className="text-xs text-[#FF5500]">{NAIJA_LIFE_RELEASE_DATE}</div>
           </div>
         </div>
       </section>
@@ -432,8 +479,8 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
           {[
             { label: 'Target Platforms', value: 'PC, Mobile & Web (Played on the web)' },
             { label: 'Graphics Engine', value: 'TBD' },
-            { label: 'Multiplayer & RP', value: 'Naija RP Server Network' },
-            { label: 'Commercial Pricing', value: 'TBD' },
+            { label: 'Release Date', value: NAIJA_LIFE_RELEASE_DATE },
+            { label: 'Launch Identity', value: 'Xavora (Rebrands Jan 16, 2027)' },
           ].map((item) => (
             <div
               key={item.label}
@@ -449,6 +496,18 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
 
         <div className="rounded-2xl bg-[#111114] border border-white/[0.08] divide-y divide-white/[0.06] font-mono text-xs sm:text-sm">
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span className="text-zinc-400">Official Release Date</span>
+            <span className="font-semibold text-[#FF5500]">
+              {NAIJA_LIFE_RELEASE_DATE}
+            </span>
+          </div>
+          <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span className="text-zinc-400">Title Evolution</span>
+            <span className="font-semibold text-white">
+              Currently {gameTitle} · Rebrands to Xavora on {NAIJA_LIFE_RELEASE_DATE}
+            </span>
+          </div>
+          <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Target Platforms</span>
             <span className="font-semibold text-[#FF5500]">
               PC, Mobile &amp; Web (Played directly in the web browser)
@@ -461,7 +520,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Current Build Status</span>
             <span className="font-semibold text-white">
-              Early Access Web Demo Out Now (Full Release Coming Soon)
+              Early Access Web Demo Out Now (Full Release {NAIJA_LIFE_RELEASE_DATE})
             </span>
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
@@ -491,10 +550,10 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
               Playable Browser Build
             </div>
             <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Try Naija Life Early Access
+              Try {gameTitle} Early Access
             </h3>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Targeted for PC, Mobile, and played directly on the web with a TBD graphics engine. Launch the current alpha build now or explore our full studio catalogue.
+              Targeted for PC, Mobile, and played directly on the web with a TBD graphics engine. Full release launches {NAIJA_LIFE_RELEASE_DATE} as Xavora.
             </p>
           </div>
 

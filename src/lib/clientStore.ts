@@ -300,9 +300,9 @@ export function getDefaultData(): StoreData {
         description:
           'Open-world life simulation inspired by the viral Lagos Life game, featuring all 36 Nigerian states and international travel.',
         fullDescription:
-          'Naija Life is the definitive open-world Nigeria life simulator and cultural roleplaying game developed by Apex Syndicate. Inspired by the viral Lagos Life game, Naija Life expands far beyond Lagos to encompass all 36 States of the Federation plus FCT Abuja, alongside an authentic international travel system ("Japa") to the UK, Canada, US, and UAE. From navigating Danfo buses and roadside street hustles to leading corporate empires, oil conglomerates, and Nollywood stardom, experience the full grit, rhythm, humor, and ambition of modern Nigerian life. Everything is Coming Soon.',
-        version: 'v1.0.0 (Coming Soon)',
-        releaseDate: 'Coming Soon',
+          'Naija Life is the definitive open-world Nigeria life simulator and cultural roleplaying game developed by Apex Syndicate. Inspired by the viral Lagos Life game, Naija Life expands far beyond Lagos to encompass all 36 States of the Federation plus FCT Abuja, alongside an authentic international travel system ("Japa") to the UK, Canada, US, and UAE. From navigating Danfo buses and roadside street hustles to leading corporate empires, oil conglomerates, and Nollywood stardom, experience the full grit, rhythm, humor, and ambition of modern Nigerian life. Full release arrives January 16, 2027, when the title evolves into Xavora.',
+        version: 'v1.0.0 (Early Access Alpha)',
+        releaseDate: 'January 16, 2027',
         isFeatured: true,
         isPublished: true,
         isComingSoon: true,
@@ -310,7 +310,7 @@ export function getDefaultData(): StoreData {
         fixedPrice: 0,
         iconName: 'Gamepad',
         fileUrl: '',
-        fileSize: 'Coming Soon',
+        fileSize: 'Early Access Web',
         externalUrl: 'https://naijalife-rpg.vercel.app',
         systemRequirements: {
           os: 'PC, Mobile & Web (Played on the web)',
@@ -324,14 +324,14 @@ export function getDefaultData(): StoreData {
           'Authentic Street Hustles, Danfo Traffic & Corporate Careers',
           'Dynamic Nigerian Economy, Banking Alerts & Real Estate Empires',
           'Cultural Realism: Pidgin English Voiceovers, Street Food & Owambe Events',
-          'Playable Across PC, Mobile, and Directly on the Web',
+          'Official Release January 16, 2027 (Name Changes to Xavora)',
         ],
         screenshots: [
           '/images/naija_life_hero.jpg',
           '/images/naija_travel_hub.jpg',
         ],
         whatsNew: [
-          'Official Announcement: In active pre-production! All features, platforms, and release dates are Coming Soon.',
+          'Playable early access web demo is live! Official full release on January 16, 2027, when the game evolves into Xavora.',
         ],
       },
       {
@@ -453,6 +453,13 @@ export function loadClientData(): StoreData {
         parsed.products[existingIdx].systemRequirements = naijaProduct.systemRequirements;
         parsed.products[existingIdx].features = naijaProduct.features;
         parsed.products[existingIdx].externalUrl = naijaProduct.externalUrl || 'https://naijalife-rpg.vercel.app';
+        if (
+          !parsed.products[existingIdx].releaseDate ||
+          parsed.products[existingIdx].releaseDate === 'Coming Soon' ||
+          parsed.products[existingIdx].releaseDate === 'TBD'
+        ) {
+          parsed.products[existingIdx].releaseDate = naijaProduct.releaseDate;
+        }
       }
       localStorage.setItem(STORE_KEY, JSON.stringify(parsed));
     }

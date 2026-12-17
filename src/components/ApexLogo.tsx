@@ -1,4 +1,5 @@
 import React from 'react';
+import { APEX_LOGO_URL } from '../lib/brand';
 
 interface ApexLogoProps {
   className?: string;
@@ -12,10 +13,10 @@ export const ApexLogo: React.FC<ApexLogoProps> = ({
   showText = true,
 }) => {
   const iconSizes = {
-    sm: 'w-7 h-7',
-    md: 'w-9 h-9',
-    lg: 'w-11 h-11',
-    xl: 'w-14 h-14',
+    sm: 'w-8 h-8',
+    md: 'w-10 h-10',
+    lg: 'w-12 h-12',
+    xl: 'w-16 h-16',
   };
 
   const textSizes = {
@@ -28,18 +29,13 @@ export const ApexLogo: React.FC<ApexLogoProps> = ({
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <div
-        className={`relative flex items-center justify-center shrink-0 rounded-lg bg-[#FF5500] ${iconSizes[size]}`}
+        className={`relative flex items-center justify-center shrink-0 rounded-lg overflow-hidden bg-[#111114] border border-white/[0.08] ${iconSizes[size]}`}
       >
-        <svg
-          viewBox="0 0 100 100"
-          className="w-3/5 h-3/5"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M50 12 L82 78 L66 78 L50 48 L34 78 L18 78 Z" fill="#FFFFFF" />
-          <polygon points="50,26 62,56 38,56" fill="#09090B" />
-          <rect x="28" y="66" width="44" height="6" rx="2" fill="#FFFFFF" />
-        </svg>
+        <img
+          src={APEX_LOGO_URL}
+          alt="Apex Syndicate Logo"
+          className="w-full h-full object-cover"
+        />
       </div>
 
       {showText && (

@@ -16,6 +16,7 @@ import { fetchPublicSettings } from '../lib/api';
 import { exportPortfolioVideo } from '../lib/videoExporter';
 import { DevUpdatePicture } from '../types';
 import { NaijaLifeWarningModal } from './NaijaLifeWarningModal';
+import { NAIJA_LIFE_RELEASE_DATE, XavoraLogoMark, getNaijaLifeDisplayName } from '../lib/brand';
 import gangsterRevImg from '../assets/images/gangster_revolution_art_1788292147475.jpg';
 import apexEditorImg from '../assets/images/apex_editor_demo_official_1787236453861.jpg';
 
@@ -62,26 +63,28 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const lastStepRef = useRef<number>(-1);
 
+  const naijaTitle = getNaijaLifeDisplayName();
+
   const updatesList: DevUpdateItem[] = [
     {
       id: 'update-1-naija-life',
       type: 'game-reveal',
       tag: 'Update 01',
       badge: 'Early Access Demo Out Now',
-      title: 'Naija Life: Early Access Demo',
+      title: `${naijaTitle}: Early Access Demo`,
       subtitle:
-        'Play the early access alpha build of Naija Life directly in your browser. Explore all 36 Nigerian states plus international travel ("Japa"). Mobile optimization is still in work and may lag heavily, while PC runs smoothly. Map design is scheduled for a full-production rework.',
-      date: 'Playable Web Alpha',
+        `Play the early access alpha build of ${naijaTitle} directly in your browser. Mobile optimization is still in work and may lag heavily, while PC runs smoothly. Full release launches ${NAIJA_LIFE_RELEASE_DATE} with a complete map rework, when the name officially changes to Xavora.`,
+      date: `Release: ${NAIJA_LIFE_RELEASE_DATE}`,
       picUrl: '/images/naija_life_hero.jpg',
       highlights: [
         'Playable Web Alpha',
+        `Full Release: ${NAIJA_LIFE_RELEASE_DATE}`,
+        'Rebrands to Xavora on Launch',
         'PC Recommended · Mobile In Work',
-        '36 States + Japa Hub',
-        'Map Rework Incoming',
       ],
       primaryActionLabel: 'Play Early Access Demo',
       primaryActionTarget: 'naija-life-warning',
-      secondaryActionLabel: 'Explore Naija Life Hub',
+      secondaryActionLabel: `Explore ${naijaTitle} Hub`,
       secondaryActionTarget: 'naija-life',
     },
     {
@@ -489,6 +492,20 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 {activeUpdate.subtitle}
               </p>
+
+              {activeUpdate.id === 'update-1-naija-life' && (
+                <div className="inline-flex items-center gap-3 p-2.5 pr-4 rounded-xl bg-black/65 border border-white/15">
+                  <XavoraLogoMark size="sm" />
+                  <div className="text-left">
+                    <div className="text-[11px] font-mono text-[#FF5500] font-semibold">
+                      Full Release · {NAIJA_LIFE_RELEASE_DATE}
+                    </div>
+                    <div className="text-xs text-zinc-200 font-medium">
+                      Name changes to <span className="text-white font-semibold">Xavora</span> on launch day
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {activeUpdate.highlights && activeUpdate.highlights.length > 0 && (
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-mono text-zinc-400">

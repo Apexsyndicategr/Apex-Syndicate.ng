@@ -11,6 +11,7 @@ import {
   Terminal,
   Check,
 } from 'lucide-react';
+import { NAIJA_LIFE_RELEASE_DATE, getNaijaLifeDisplayName } from '../lib/brand';
 
 interface HomeProps {
   setActiveTab: (tab: string) => void;
@@ -239,9 +240,16 @@ export const Home: React.FC<HomeProps> = ({
                     <span className="text-zinc-500 shrink-0">{prod.version}</span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-white tracking-tight">
-                    {prod.name}
-                  </h3>
+                  <div>
+                    <h3 className="text-xl font-bold text-white tracking-tight">
+                      {prod.id === 'naija-life' ? getNaijaLifeDisplayName() : prod.name}
+                    </h3>
+                    {prod.id === 'naija-life' && (
+                      <div className="text-xs font-mono text-zinc-500 mt-1">
+                        Release: {NAIJA_LIFE_RELEASE_DATE} · Becomes Xavora
+                      </div>
+                    )}
+                  </div>
 
                   <p className="text-sm text-zinc-400 leading-relaxed line-clamp-3">
                     {prod.description}

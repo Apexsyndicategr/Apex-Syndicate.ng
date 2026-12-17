@@ -10,6 +10,7 @@ import {
   X,
   Compass,
 } from 'lucide-react';
+import { getNaijaLifeDisplayName, NAIJA_LIFE_RELEASE_DATE } from '../lib/brand';
 
 interface NaijaLifeWarningModalProps {
   isOpen: boolean;
@@ -115,7 +116,7 @@ export const NaijaLifeWarningModal: React.FC<NaijaLifeWarningModalProps> = ({
                   Early Access Notice · Web Alpha Build
                 </div>
                 <h3 className="text-2xl font-bold text-white tracking-tight">
-                  Play Naija Life
+                  Play {getNaijaLifeDisplayName()}
                 </h3>
                 <p className="text-sm text-zinc-400">
                   Review these early-access notes before opening the game.
@@ -190,10 +191,10 @@ export const NaijaLifeWarningModal: React.FC<NaijaLifeWarningModalProps> = ({
                   <Compass className="w-4 h-4 text-[#FF5500] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <h4 className="text-sm font-semibold text-white">
-                      3. Full Production Map Rework Planned
+                      3. Full Release {NAIJA_LIFE_RELEASE_DATE} &amp; Map Rework
                     </h4>
                     <p className="text-xs text-zinc-400 leading-relaxed">
-                      Core systems will evolve for full release—most notably, the map design is getting a complete rework with richer Nigerian districts and regional scale.
+                      Core systems will evolve for full release on <strong>{NAIJA_LIFE_RELEASE_DATE}</strong>—when the map design receives a complete rework and the title officially transitions to <strong>Xavora</strong>.
                     </p>
                   </div>
                 </div>

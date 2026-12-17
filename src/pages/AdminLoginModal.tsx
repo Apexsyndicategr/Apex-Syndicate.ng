@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Lock, X, Key, ArrowRight, ShieldCheck, Crown, Sparkles, Terminal } from 'lucide-react';
+import { X, Key, ArrowRight, ShieldCheck, Terminal } from 'lucide-react';
 import { loginAdmin } from '../lib/api';
+import { ApexLogo } from '../components/ApexLogo';
 
 interface AdminLoginModalProps {
   isOpen: boolean;
@@ -116,8 +117,8 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
 
         {/* Header Visual */}
         <div className="text-center space-y-2 pt-1">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF6321]/25 via-amber-500/10 to-transparent border border-[#FF6321]/40 text-[#FF6321] flex items-center justify-center mx-auto shadow-[0_0_25px_rgba(255,99,33,0.3)]">
-            <Crown className="w-8 h-8 text-amber-400 animate-pulse" />
+          <div className="flex justify-center mx-auto">
+            <ApexLogo size="xl" showText={false} />
           </div>
           <h2 className="text-2xl font-black text-white uppercase tracking-wider">
             OWNER COMMAND PORTAL

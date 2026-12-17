@@ -1314,9 +1314,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       <header className="sticky top-0 z-40 backdrop-blur-md bg-black/40 border-b border-white/10 px-4 sm:px-8 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-[#FF6321]/10 border border-[#FF6321]/30 text-[#FF6321]">
-              <Building2 className="w-5 h-5" />
-            </div>
+            <img
+              src="/assets/aistudio/Screenshot_2026-08-12_114456_b5078f53.png"
+              alt="Apex Syndicate Logo"
+              className="w-10 h-10 rounded-xl object-cover border border-white/10"
+            />
             <div>
               <h1 className="text-lg font-black uppercase tracking-wider text-white">
                 APEX SYNDICATE <span className="text-[#FF6321]">OWNER PORTAL</span>

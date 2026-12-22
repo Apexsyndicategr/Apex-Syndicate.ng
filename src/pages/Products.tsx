@@ -7,9 +7,15 @@ import {
   X,
   Play,
   Gamepad,
+  MessageSquare,
 } from 'lucide-react';
 import { NaijaLifeWarningModal } from '../components/NaijaLifeWarningModal';
-import { NAIJA_LIFE_RELEASE_DATE, XavoraLogoMark, getNaijaLifeDisplayName } from '../lib/brand';
+import {
+  NAIJA_LIFE_RELEASE_DATE,
+  StrngrLogoMark,
+  XavoraLogoMark,
+  getNaijaLifeDisplayName,
+} from '../lib/brand';
 
 interface ProductsProps {
   products: Product[];
@@ -146,15 +152,18 @@ export const Products: React.FC<ProductsProps> = ({
                       <span className="text-zinc-500 shrink-0">{prod.version}</span>
                     </div>
 
-                    <div>
-                      <h3
-                        onClick={() => setSelectedProductDetails(prod)}
-                        className="text-xl font-bold text-white hover:text-[#FF5500] transition-colors cursor-pointer"
-                      >
-                        {prod.id === 'naija-life' ? getNaijaLifeDisplayName() : prod.name}
-                      </h3>
-                      <div className="text-xs text-zinc-500 mt-1 font-mono">
-                        Release: {prod.id === 'naija-life' ? NAIJA_LIFE_RELEASE_DATE : prod.releaseDate}
+                    <div className="flex items-start gap-3">
+                      {prod.id === 'strngr' && <StrngrLogoMark size="sm" className="mt-0.5" />}
+                      <div>
+                        <h3
+                          onClick={() => setSelectedProductDetails(prod)}
+                          className="text-xl font-bold text-white hover:text-[#FF5500] transition-colors cursor-pointer"
+                        >
+                          {prod.id === 'naija-life' ? getNaijaLifeDisplayName() : prod.name}
+                        </h3>
+                        <div className="text-xs text-zinc-500 mt-1 font-mono">
+                          Release: {prod.id === 'naija-life' ? NAIJA_LIFE_RELEASE_DATE : prod.releaseDate}
+                        </div>
                       </div>
                     </div>
 
@@ -257,8 +266,23 @@ export const Products: React.FC<ProductsProps> = ({
                         </button>
                       )}
 
+                      {prod.id === 'strngr' && setActiveTab && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveTab('strngr');
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium border border-white/[0.08] transition-colors flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5 text-[#FF5500]" />
+                          <span>App Hub</span>
+                        </button>
+                      )}
+
                       {prod.id !== 'naija-life' &&
                         prod.id !== 'gangster-revolution' &&
+                        prod.id !== 'strngr' &&
                         !(prod.isComingSoon || !prod.fileUrl) && (
                           <button
                             type="button"
@@ -304,6 +328,23 @@ export const Products: React.FC<ProductsProps> = ({
                 {selectedProductDetails.fullDescription}
               </p>
             </div>
+
+            {selectedProductDetails.id === 'strngr' && (
+              <div className="p-4 rounded-xl bg-[#09090b] border border-white/[0.08] flex items-center gap-4">
+                <StrngrLogoMark size="md" />
+                <div className="space-y-0.5">
+                  <div className="text-xs font-mono text-[#FF5500] font-semibold">
+                    Live Web App · Free
+                  </div>
+                  <div className="text-sm font-bold text-white">
+                    Instant Anonymous Random Chat
+                  </div>
+                  <p className="text-xs text-zinc-400">
+                    Omegle-style chat right in your browser with no sign-up required at strngr-as.vercel.app.
+                  </p>
+                </div>
+              </div>
+            )}
 
             {selectedProductDetails.id === 'naija-life' && (
               <div className="p-4 rounded-xl bg-[#09090b] border border-white/[0.08] flex items-center gap-4">
@@ -462,8 +503,36 @@ export const Products: React.FC<ProductsProps> = ({
                   </button>
                 )}
 
+                {selectedProductDetails.id === 'strngr' && (
+                  <>
+                    <a
+                      href={selectedProductDetails.externalUrl || 'https://strngr-as.vercel.app/'}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-5 py-2.5 rounded-lg bg-[#FF5500] hover:bg-[#FF6E26] text-black font-semibold text-xs flex items-center gap-2 transition-colors"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5 fill-black" />
+                      <span>Launch Strngr</span>
+                    </a>
+                    {setActiveTab && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedProductDetails(null);
+                          setActiveTab('strngr');
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="px-5 py-2.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-white font-medium text-xs border border-white/[0.08] cursor-pointer transition-colors"
+                      >
+                        App Hub
+                      </button>
+                    )}
+                  </>
+                )}
+
                 {selectedProductDetails.id !== 'naija-life' &&
                   selectedProductDetails.id !== 'gangster-revolution' &&
+                  selectedProductDetails.id !== 'strngr' &&
                   selectedProductDetails.fileUrl && (
                     <button
                       type="button"

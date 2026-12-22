@@ -16,7 +16,14 @@ import { fetchPublicSettings } from '../lib/api';
 import { exportPortfolioVideo } from '../lib/videoExporter';
 import { DevUpdatePicture } from '../types';
 import { NaijaLifeWarningModal } from './NaijaLifeWarningModal';
-import { NAIJA_LIFE_RELEASE_DATE, XavoraLogoMark, getNaijaLifeDisplayName } from '../lib/brand';
+import {
+  NAIJA_LIFE_RELEASE_DATE,
+  STRNGR_APP_URL,
+  STRNGR_LOGO_URL,
+  StrngrLogoMark,
+  XavoraLogoMark,
+  getNaijaLifeDisplayName,
+} from '../lib/brand';
 import gangsterRevImg from '../assets/images/gangster_revolution_art_1788292147475.jpg';
 import apexEditorImg from '../assets/images/apex_editor_demo_official_1787236453861.jpg';
 
@@ -53,6 +60,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
   const [, setDevPictures] = useState<DevUpdatePicture[]>([]);
   const [showNaijaLifeWarning, setShowNaijaLifeWarning] = useState<boolean>(false);
   const [naijaLifeGameUrl, setNaijaLifeGameUrl] = useState<string>('https://naijalife-rpg.vercel.app');
+  const [strngrAppUrl, setStrngrAppUrl] = useState<string>(STRNGR_APP_URL);
 
   const [isExportingVideo, setIsExportingVideo] = useState(false);
   const [exportProgress, setExportProgress] = useState(0);
@@ -67,9 +75,30 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
 
   const updatesList: DevUpdateItem[] = [
     {
+      id: 'update-1-strngr',
+      type: 'announcement',
+      tag: 'Update 01',
+      badge: 'New Web App · Live Now',
+      title: 'Strngr: Anonymous Random Chat',
+      subtitle:
+        'Meet someone new in seconds with Strngr—an Omegle-style random chat web app built by Apex Syndicate. Zero sign-up, instant matching, fast Next skip, and smooth dark-mode performance across PC and mobile browsers.',
+      date: 'Live Now · Free',
+      picUrl: STRNGR_LOGO_URL,
+      highlights: [
+        'Omegle-Style Random Chat',
+        'No Sign-Up Required',
+        'PC & Mobile Web Ready',
+        'strngr-as.vercel.app',
+      ],
+      primaryActionLabel: 'Launch Strngr',
+      primaryActionTarget: 'strngr-external',
+      secondaryActionLabel: 'Open Strngr Tab',
+      secondaryActionTarget: 'strngr',
+    },
+    {
       id: 'update-1-naija-life',
       type: 'game-reveal',
-      tag: 'Update 01',
+      tag: 'Update 02',
       badge: 'Early Access Demo Out Now',
       title: `${naijaTitle}: Early Access Demo`,
       subtitle:
@@ -90,7 +119,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
     {
       id: 'update-2-apex-editor-demo',
       type: 'announcement',
-      tag: 'Update 02',
+      tag: 'Update 03',
       badge: 'Milestone Release',
       title: 'Apex Editor Web Demo',
       subtitle:
@@ -111,7 +140,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
     {
       id: 'update-3-gangster-revolution',
       type: 'game-reveal',
-      tag: 'Update 03',
+      tag: 'Update 04',
       badge: 'In Development',
       title: 'Gangster Revolution',
       subtitle:
@@ -132,7 +161,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
     {
       id: 'update-4-development-paused',
       type: 'status-pause',
-      tag: 'Update 04',
+      tag: 'Update 05',
       badge: 'Studio Notice · Dev Paused',
       title: 'Development Temporarily Paused',
       subtitle:
@@ -143,7 +172,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
         'Apex Editor Paused',
         'Gangster Revolution Paused',
         'Web Demo Still Online',
-        'Naija Life Alpha Live',
+        'Strngr & Naija Life Live',
       ],
       primaryActionLabel: 'Try Apex Editor Demo',
       primaryActionTarget: 'apex-editor-demo',
@@ -224,6 +253,10 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
 
       if (settings.naijaLifeGameUrl) {
         setNaijaLifeGameUrl(settings.naijaLifeGameUrl);
+      }
+
+      if (settings.strngrAppUrl) {
+        setStrngrAppUrl(settings.strngrAppUrl);
       }
 
       if (settings.devUpdatePictures && settings.devUpdatePictures.length > 0) {
@@ -384,6 +417,12 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
   const handlePrimaryAction = () => {
     if (activeUpdate.primaryActionTarget === 'naija-life-warning') {
       setShowNaijaLifeWarning(true);
+    } else if (activeUpdate.primaryActionTarget === 'strngr-external') {
+      const link = document.createElement('a');
+      link.href = strngrAppUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.click();
     } else if (setActiveTab && activeUpdate.primaryActionTarget) {
       setActiveTab(activeUpdate.primaryActionTarget);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -492,6 +531,20 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 {activeUpdate.subtitle}
               </p>
+
+              {activeUpdate.id === 'update-1-strngr' && (
+                <div className="inline-flex items-center gap-3 p-2.5 pr-4 rounded-xl bg-black/65 border border-white/15">
+                  <StrngrLogoMark size="sm" />
+                  <div className="text-left">
+                    <div className="text-[11px] font-mono text-[#FF5500] font-semibold">
+                      Live Now · Free Web App
+                    </div>
+                    <div className="text-xs text-zinc-200 font-medium">
+                      Instant Omegle-style chat at <span className="text-white font-semibold">strngr-as.vercel.app</span>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {activeUpdate.id === 'update-1-naija-life' && (
                 <div className="inline-flex items-center gap-3 p-2.5 pr-4 rounded-xl bg-black/65 border border-white/15">

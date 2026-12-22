@@ -28,6 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const primaryNavItems: NavItem[] = [
     { id: 'home', label: 'Home' },
     { id: 'products', label: 'Products' },
+    { id: 'strngr', label: 'Strngr' },
     { id: 'naija-life', label: 'Naija Life' },
     { id: 'apex-editor', label: 'Apex Editor' },
     { id: 'gangster-revolution', label: 'Gangster Revolution' },
@@ -67,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Zone 2: Clean Single-Line Text Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-6">
+          <nav className="hidden xl:flex items-center gap-5">
             {desktopLinks.map((item) => {
               const isActive = activeTab === item.id;
               return (

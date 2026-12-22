@@ -107,14 +107,14 @@ export interface DevUpdatePicture {
   url: string;
   title: string;
   caption?: string;
-  category?: 'Naija Life' | 'Apex Editor' | 'Gangster Revolution' | 'Syndicate Studio' | 'General';
+  category?: 'Strngr' | 'Naija Life' | 'Apex Editor' | 'Gangster Revolution' | 'Syndicate Studio' | 'General';
   createdAt?: string;
 }
 
 export interface DevUpdateItem {
   id: string;
   title: string;
-  category: 'Naija Life' | 'Apex Editor' | 'Gangster Revolution' | 'Syndicate Studio' | 'General';
+  category: 'Strngr' | 'Naija Life' | 'Apex Editor' | 'Gangster Revolution' | 'Syndicate Studio' | 'General';
   date: string;
   description: string;
   images?: string[];
@@ -156,6 +156,8 @@ export interface OwnerSettings {
   apexEditorDemoUrl?: string;
   // Naija Life Game Web URL Configuration
   naijaLifeGameUrl?: string;
+  // Strngr Web App URL Configuration
+  strngrAppUrl?: string;
   // Visitor Analytics
   visitorCount?: number;
   demoVisitorCount?: number;

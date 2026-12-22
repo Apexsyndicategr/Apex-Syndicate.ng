@@ -135,6 +135,16 @@ export function getDefaultData(): StoreData {
       portfolioVideoUrl: '',
       devUpdates: [
         {
+          id: 'update-strngr-live',
+          title: 'STRNGR IS LIVE: ANONYMOUS RANDOM CHAT',
+          category: 'Strngr',
+          date: '2026-12-22',
+          description:
+            'Apex Syndicate just launched Strngr — a fast, modern Omegle-style web app for anonymous random chat with strangers. No sign-up, no downloads, just open https://strngr-as.vercel.app/ and start chatting on PC or mobile.',
+          images: ['/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png'],
+          statusTag: 'LIVE NOW',
+        },
+        {
           id: 'update-naija-life-announce',
           title: 'NAIJA LIFE: OPEN-WORLD NIGERIA SIMULATOR',
           category: 'Naija Life',
@@ -209,6 +219,15 @@ export function getDefaultData(): StoreData {
       ],
       devUpdatePictures: [
         {
+          id: 'pic-strngr-live',
+          url: '/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png',
+          title: 'STRNGR IS LIVE: ANONYMOUS RANDOM CHAT',
+          caption:
+            'Talk to strangers instantly with zero sign-up at strngr-as.vercel.app.',
+          category: 'Strngr',
+          createdAt: 'Live Now',
+        },
+        {
           id: 'pic-naija-life-hero',
           url: '/images/naija_life_hero.jpg',
           title: 'NAIJA LIFE: OPEN-WORLD NIGERIA SIMULATOR',
@@ -274,6 +293,7 @@ export function getDefaultData(): StoreData {
       demoVisitorCount: 0,
       apexEditorDemoUrl: 'https://apex-editor-demo.vercel.app/',
       naijaLifeGameUrl: 'https://naijalife-rpg.vercel.app',
+      strngrAppUrl: 'https://strngr-as.vercel.app/',
       gangsterRevolutionLaunchDate: 'TBD',
       gangsterRevolutionStatus: 'PRE-ALPHA BUILD • IN DEVELOPMENT',
       gangsterSpecs: {
@@ -292,6 +312,45 @@ export function getDefaultData(): StoreData {
       },
     },
     products: [
+      {
+        id: 'strngr',
+        slug: 'strngr',
+        name: 'Strngr',
+        category: 'Utilities',
+        description:
+          'Omegle-style anonymous random chat web app. Open the link, get paired instantly, and talk to strangers with zero sign-up.',
+        fullDescription:
+          'Strngr is a lightweight, anonymous random chat web app built by Apex Syndicate and inspired by the classic simplicity of Omegle. Open the app right in your browser, get matched instantly one-on-one with someone new, and chat freely or skip to the next stranger in one click. No account registration, no downloads, and smooth dark-mode performance on both desktop and mobile.',
+        version: 'v1.0.0 (Live)',
+        releaseDate: 'Live Now',
+        isFeatured: true,
+        isPublished: true,
+        isComingSoon: false,
+        pricingType: 'free',
+        fixedPrice: 0,
+        iconName: 'Globe',
+        logoUrl: '/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png',
+        fileUrl: '',
+        fileSize: 'Web App',
+        externalUrl: 'https://strngr-as.vercel.app/',
+        systemRequirements: {
+          os: 'Any Modern Web Browser (PC & Mobile)',
+          processor: 'Any Device',
+          memory: 'Minimal',
+          storage: 'None (Browser-Based)',
+        },
+        features: [
+          'Instant One-on-One Random Stranger Matching',
+          'Zero Sign-Up or Account Required',
+          'Fast Next / Disconnect Controls',
+          'Anonymous Browser-Based Chat Sessions',
+          'Smooth Dark UI on Desktop & Mobile',
+        ],
+        screenshots: ['/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png'],
+        whatsNew: [
+          'Strngr is now live at https://strngr-as.vercel.app/ — jump straight into a random chat with zero sign-up.',
+        ],
+      },
       {
         id: 'naija-life',
         slug: 'naija-life',
@@ -442,6 +501,9 @@ export function loadClientData(): StoreData {
     ) {
       parsed.settings.naijaLifeGameUrl = 'https://naijalife-rpg.vercel.app';
     }
+    if (!parsed.settings.strngrAppUrl || parsed.settings.strngrAppUrl.trim() === '') {
+      parsed.settings.strngrAppUrl = 'https://strngr-as.vercel.app/';
+    }
     // Ensure Naija Life is present in products and has up-to-date specs
     const defaultData = getDefaultData();
     const naijaProduct = defaultData.products.find((p) => p.id === 'naija-life');
@@ -463,12 +525,37 @@ export function loadClientData(): StoreData {
       }
       localStorage.setItem(STORE_KEY, JSON.stringify(parsed));
     }
-    // Ensure Naija Life announcement is at top of devUpdates
+    // Ensure Strngr is present in products
+    const strngrProduct = defaultData.products.find((p) => p.id === 'strngr');
+    if (strngrProduct) {
+      const sIdx = parsed.products.findIndex((p: Product) => p.id === 'strngr');
+      if (sIdx === -1) {
+        parsed.products.unshift(strngrProduct);
+      } else {
+        parsed.products[sIdx].logoUrl = strngrProduct.logoUrl;
+        parsed.products[sIdx].externalUrl = strngrProduct.externalUrl || 'https://strngr-as.vercel.app/';
+      }
+      localStorage.setItem(STORE_KEY, JSON.stringify(parsed));
+    }
+    // Ensure Strngr & Naija Life announcements are at top of devUpdates
     if (
       parsed.settings.devUpdates &&
       !parsed.settings.devUpdates.some((u: any) => u.id === 'update-naija-life-announce')
     ) {
-      parsed.settings.devUpdates.unshift(defaultData.settings.devUpdates![0]);
+      const naijaUpdate = defaultData.settings.devUpdates!.find(
+        (u) => u.id === 'update-naija-life-announce'
+      );
+      if (naijaUpdate) parsed.settings.devUpdates.unshift(naijaUpdate);
+      localStorage.setItem(STORE_KEY, JSON.stringify(parsed));
+    }
+    if (
+      parsed.settings.devUpdates &&
+      !parsed.settings.devUpdates.some((u: any) => u.id === 'update-strngr-live')
+    ) {
+      const strngrUpdate = defaultData.settings.devUpdates!.find(
+        (u) => u.id === 'update-strngr-live'
+      );
+      if (strngrUpdate) parsed.settings.devUpdates.unshift(strngrUpdate);
       localStorage.setItem(STORE_KEY, JSON.stringify(parsed));
     }
     // Ensure Apex XI 2027 is purged if present in localStorage

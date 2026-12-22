@@ -67,6 +67,7 @@ export const About: React.FC = () => {
                 ['Founder & Architect', 'Okere Chiemeka', true],
                 ['Official Portal', 'apexsyndicate.com.ng', true],
                 ['Flagship Utility', 'Apex Editor', false],
+                ['Anonymous Chat App', 'Strngr (Live)', false],
                 ['Playable Game Demo', 'Naija Life (Early Access)', false],
                 ['Support Email', 'apexsyndicategr@gmail.com', false],
               ].map(([label, value, accent]) => (

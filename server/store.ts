@@ -202,6 +202,16 @@ function getDefaultData(): StoreData {
       portfolioVideoUrl: '',
       devUpdates: [
         {
+          id: 'update-strngr-live',
+          title: 'STRNGR IS LIVE: ANONYMOUS RANDOM CHAT',
+          category: 'Strngr',
+          date: '2026-12-22',
+          description:
+            'Apex Syndicate just launched Strngr — a fast, modern Omegle-style web app for anonymous random chat with strangers. No sign-up, no downloads, just open https://strngr-as.vercel.app/ and start chatting on PC or mobile.',
+          images: ['/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png'],
+          statusTag: 'LIVE NOW',
+        },
+        {
           id: 'update-naija-life-announce',
           title: 'NAIJA LIFE: OPEN-WORLD NIGERIA SIMULATOR',
           category: 'Naija Life',
@@ -237,6 +247,15 @@ function getDefaultData(): StoreData {
       ],
       devUpdatePictures: [
         {
+          id: 'pic-strngr-live',
+          url: '/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png',
+          title: 'STRNGR IS LIVE: ANONYMOUS RANDOM CHAT',
+          caption:
+            'Talk to strangers instantly with zero sign-up at strngr-as.vercel.app.',
+          category: 'Strngr',
+          createdAt: 'Live Now',
+        },
+        {
           id: 'pic-naija-life-hero',
           url: '/images/naija_life_hero.jpg',
           title: 'NAIJA LIFE: OPEN-WORLD NIGERIA SIMULATOR',
@@ -270,6 +289,7 @@ function getDefaultData(): StoreData {
       demoVisitorCount: 0,
       apexEditorDemoUrl: 'https://apex-editor-demo.vercel.app/',
       naijaLifeGameUrl: 'https://naijalife-rpg.vercel.app',
+      strngrAppUrl: 'https://strngr-as.vercel.app/',
       gangsterRevolutionLaunchDate: 'TBD',
       gangsterRevolutionStatus: 'PRE-ALPHA BUILD • IN DEVELOPMENT',
       gangsterSpecs: {
@@ -288,6 +308,45 @@ function getDefaultData(): StoreData {
       },
     },
     products: [
+      {
+        id: 'strngr',
+        slug: 'strngr',
+        name: 'Strngr',
+        category: 'Utilities',
+        description:
+          'Omegle-style anonymous random chat web app. Open the link, get paired instantly, and talk to strangers with zero sign-up.',
+        fullDescription:
+          'Strngr is a lightweight, anonymous random chat web app built by Apex Syndicate and inspired by the classic simplicity of Omegle. Open the app right in your browser, get matched instantly one-on-one with someone new, and chat freely or skip to the next stranger in one click. No account registration, no downloads, and smooth dark-mode performance on both desktop and mobile.',
+        version: 'v1.0.0 (Live)',
+        releaseDate: 'Live Now',
+        isFeatured: true,
+        isPublished: true,
+        isComingSoon: false,
+        pricingType: 'free',
+        fixedPrice: 0,
+        iconName: 'Globe',
+        logoUrl: '/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png',
+        fileUrl: '',
+        fileSize: 'Web App',
+        externalUrl: 'https://strngr-as.vercel.app/',
+        systemRequirements: {
+          os: 'Any Modern Web Browser (PC & Mobile)',
+          processor: 'Any Device',
+          memory: 'Minimal',
+          storage: 'None (Browser-Based)',
+        },
+        features: [
+          'Instant One-on-One Random Stranger Matching',
+          'Zero Sign-Up or Account Required',
+          'Fast Next / Disconnect Controls',
+          'Anonymous Browser-Based Chat Sessions',
+          'Smooth Dark UI on Desktop & Mobile',
+        ],
+        screenshots: ['/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png'],
+        whatsNew: [
+          'Strngr is now live at https://strngr-as.vercel.app/ — jump straight into a random chat with zero sign-up.',
+        ],
+      },
       {
         id: 'naija-life',
         slug: 'naija-life',
@@ -474,6 +533,21 @@ class Store {
         ) {
           loadedSettings.naijaLifeGameUrl = 'https://naijalife-rpg.vercel.app';
         }
+        if (!loadedSettings.strngrAppUrl || loadedSettings.strngrAppUrl.trim() === '') {
+          loadedSettings.strngrAppUrl = 'https://strngr-as.vercel.app/';
+        }
+        if (
+          loadedSettings.devUpdates &&
+          !loadedSettings.devUpdates.some((u) => u.id === 'update-strngr-live')
+        ) {
+          loadedSettings.devUpdates.unshift(defaultState.settings.devUpdates![0]);
+        }
+        if (
+          loadedSettings.devUpdatePictures &&
+          !loadedSettings.devUpdatePictures.some((p) => p.id === 'pic-strngr-live')
+        ) {
+          loadedSettings.devUpdatePictures.unshift(defaultState.settings.devUpdatePictures![0]);
+        }
 
         // Initialize users with default owner if not present
         const loadedUsers: UserRecord[] = parsed.users || [];
@@ -524,6 +598,17 @@ class Store {
             ) {
               loadedProducts[idx].releaseDate = naijaDefault.releaseDate;
             }
+          }
+        }
+
+        const strngrDefault = defaultState.products.find((p) => p.id === 'strngr');
+        if (strngrDefault && !loadedProducts.some((p) => p.id === 'strngr')) {
+          loadedProducts.unshift(strngrDefault);
+        } else if (strngrDefault) {
+          const sIdx = loadedProducts.findIndex((p) => p.id === 'strngr');
+          if (sIdx !== -1) {
+            loadedProducts[sIdx].logoUrl = strngrDefault.logoUrl;
+            loadedProducts[sIdx].externalUrl = strngrDefault.externalUrl || 'https://strngr-as.vercel.app/';
           }
         }
 

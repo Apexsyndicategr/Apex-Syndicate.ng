@@ -48,6 +48,15 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               <li>
                 <button
                   type="button"
+                  onClick={() => navigate('strngr')}
+                  className="hover:text-[#FF5500] transition-colors cursor-pointer"
+                >
+                  Strngr
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => navigate('naija-life')}
                   className="hover:text-[#FF5500] transition-colors cursor-pointer"
                 >

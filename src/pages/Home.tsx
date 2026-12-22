@@ -15,6 +15,7 @@ import {
 import {
   NAIJA_LIFE_RELEASE_DATE,
   STRNGR_APP_URL,
+  STRNGR_RELEASE_DATE,
   StrngrLogoMark,
   getNaijaLifeDisplayName,
 } from '../lib/brand';
@@ -57,7 +58,7 @@ export const Home: React.FC<HomeProps> = ({
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-              High-speed creative tools, developer utilities, and open-world games built by Apex Syndicate—from the native Apex Editor to Naija Life and Gangster Revolution.
+              High-speed creative tools, developer utilities, and open-world games built by Apex Syndicate—from Strngr and Naija Life to Apex Editor.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
@@ -78,7 +79,11 @@ export const Home: React.FC<HomeProps> = ({
                 <Terminal className="w-4 h-4 text-[#FF5500]" />
                 <span>Apex Editor</span>
                 <span className="text-xs font-mono text-[#FF5500]">
-                  {launchPricing ? launchPricing.priceDisplay : 'FREE'}
+                  {apexEditor?.pricingType === 'tbd' || launchPricing?.isPaused
+                    ? 'TBD'
+                    : launchPricing
+                    ? launchPricing.priceDisplay
+                    : 'TBD'}
                 </span>
               </button>
             </div>
@@ -106,9 +111,13 @@ export const Home: React.FC<HomeProps> = ({
             </div>
             <div className="lg:pl-8 space-y-1">
               <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#FF5500]">
-                {launchPricing ? launchPricing.priceDisplay : 'FREE'}
+                {apexEditor?.pricingType === 'tbd' || launchPricing?.isPaused
+                  ? 'TBD'
+                  : launchPricing
+                  ? launchPricing.priceDisplay
+                  : 'TBD'}
               </div>
-              <div className="text-xs text-zinc-400">Current Apex Editor Tier</div>
+              <div className="text-xs text-zinc-400">Apex Editor (Dev Paused · Demo Live)</div>
             </div>
           </div>
         </div>
@@ -125,7 +134,7 @@ export const Home: React.FC<HomeProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="text-xs font-mono text-[#FF5500] font-medium">
-                Flagship Software · {apexEditor?.version || 'v2.4.0'}
+                Flagship Software · {apexEditor?.version || 'v2.4.0 (Dev Paused)'} · Access TBD
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
@@ -169,7 +178,15 @@ export const Home: React.FC<HomeProps> = ({
                     className="px-6 py-3 rounded-lg bg-[#FF5500] hover:bg-[#FF6E26] text-black font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
-                    <span>Download ({launchPricing ? launchPricing.priceDisplay : 'FREE'})</span>
+                    <span>
+                      Download (
+                      {apexEditor?.pricingType === 'tbd' || launchPricing?.isPaused
+                        ? 'TBD'
+                        : launchPricing
+                        ? launchPricing.priceDisplay
+                        : 'TBD'}
+                      )
+                    </span>
                   </button>
                 )}
 
@@ -213,22 +230,30 @@ export const Home: React.FC<HomeProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {products.slice(0, 4).map((prod) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {products.slice(0, 3).map((prod) => {
             const statusText =
-              prod.releaseDate === 'TBD' || prod.id === 'gangster-revolution'
+              prod.id === 'apex-editor'
+                ? 'Dev Paused'
+                : prod.id === 'naija-life'
+                ? 'Early Access'
+                : prod.id === 'strngr'
+                ? 'Live Now'
+                : prod.releaseDate === 'TBD'
                 ? 'TBD'
                 : prod.isComingSoon || prod.releaseDate === 'Coming Soon'
                 ? 'Coming Soon'
                 : 'Available';
 
             const priceLabel =
-              prod.pricingType === 'tbd' || (prod.pricingType === 'fixed' && !prod.fixedPrice)
+              prod.id === 'naija-life' || prod.id === 'strngr' || prod.pricingType === 'free'
+                ? 'FREE'
+                : prod.id === 'apex-editor' && (prod.pricingType === 'tbd' || launchPricing?.isPaused)
+                ? 'TBD'
+                : prod.pricingType === 'tbd' || (prod.pricingType === 'fixed' && !prod.fixedPrice)
                 ? 'TBD'
                 : prod.id === 'apex-editor' && launchPricing && prod.pricingType === 'launch'
                 ? launchPricing.priceDisplay
-                : prod.pricingType === 'free'
-                ? 'FREE'
                 : `₦${(prod.fixedPrice || 0).toLocaleString()}`;
 
             return (
@@ -259,7 +284,12 @@ export const Home: React.FC<HomeProps> = ({
                       )}
                       {prod.id === 'strngr' && (
                         <div className="text-xs font-mono text-zinc-500 mt-1">
-                          Live Web App · strngr-as.vercel.app
+                          Released {STRNGR_RELEASE_DATE} · strngr-as.vercel.app
+                        </div>
+                      )}
+                      {prod.id === 'apex-editor' && (
+                        <div className="text-xs font-mono text-zinc-500 mt-1">
+                          Release: TBD · Demo Still Usable
                         </div>
                       )}
                     </div>
@@ -319,16 +349,6 @@ export const Home: React.FC<HomeProps> = ({
                       </>
                     )}
 
-                    {prod.id === 'gangster-revolution' && (
-                      <button
-                        type="button"
-                        onClick={() => navigate('gangster-revolution')}
-                        className="px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium border border-white/[0.08] transition-colors cursor-pointer"
-                      >
-                        Game Hub
-                      </button>
-                    )}
-
                     {prod.id === 'strngr' && (
                       <>
                         <a
@@ -352,7 +372,6 @@ export const Home: React.FC<HomeProps> = ({
 
                     {prod.id !== 'naija-life' &&
                       prod.id !== 'apex-editor' &&
-                      prod.id !== 'gangster-revolution' &&
                       prod.id !== 'strngr' &&
                       (prod.fileUrl ? (
                         <button

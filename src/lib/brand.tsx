@@ -5,6 +5,7 @@ export const XAVORA_LOGO_URL = '/assets/aistudio/Screenshot_2026-12-14_142934_7a
 export const STRNGR_LOGO_URL = '/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png';
 export const STRNGR_APP_URL = 'https://strngr-as.vercel.app/';
 
+export const STRNGR_RELEASE_DATE = 'December 22, 2026';
 export const NAIJA_LIFE_RELEASE_DATE = 'January 16, 2027';
 export const XAVORA_REBRAND_TIMESTAMP = new Date('2027-01-16T00:00:00Z').getTime();
 

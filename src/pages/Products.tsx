@@ -12,6 +12,7 @@ import {
 import { NaijaLifeWarningModal } from '../components/NaijaLifeWarningModal';
 import {
   NAIJA_LIFE_RELEASE_DATE,
+  STRNGR_RELEASE_DATE,
   StrngrLogoMark,
   XavoraLogoMark,
   getNaijaLifeDisplayName,
@@ -120,18 +121,29 @@ export const Products: React.FC<ProductsProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProducts.map((prod) => {
               let priceDisplay = 'FREE';
-              if (prod.pricingType === 'tbd' || (prod.pricingType === 'fixed' && !prod.fixedPrice)) {
+              if (prod.id === 'naija-life' || prod.id === 'strngr' || prod.pricingType === 'free') {
+                priceDisplay = 'FREE';
+              } else if (
+                prod.id === 'apex-editor' &&
+                (prod.pricingType === 'tbd' || launchPricing?.isPaused)
+              ) {
+                priceDisplay = 'TBD';
+              } else if (prod.pricingType === 'tbd' || (prod.pricingType === 'fixed' && !prod.fixedPrice)) {
                 priceDisplay = 'TBD';
               } else if (prod.id === 'apex-editor' && launchPricing && prod.pricingType === 'launch') {
                 priceDisplay = launchPricing.priceDisplay;
-              } else if (prod.pricingType === 'free') {
-                priceDisplay = 'FREE';
               } else if (prod.pricingType === 'fixed') {
                 priceDisplay = `₦${(prod.fixedPrice || 0).toLocaleString()}`;
               }
 
               const statusText =
-                prod.releaseDate === 'TBD' || prod.id === 'gangster-revolution'
+                prod.id === 'apex-editor'
+                  ? 'Dev Paused'
+                  : prod.id === 'naija-life'
+                  ? 'Early Access'
+                  : prod.id === 'strngr'
+                  ? 'Live Now'
+                  : prod.releaseDate === 'TBD'
                   ? 'TBD'
                   : prod.isComingSoon || prod.releaseDate === 'Coming Soon'
                   ? 'Coming Soon'
@@ -162,7 +174,14 @@ export const Products: React.FC<ProductsProps> = ({
                           {prod.id === 'naija-life' ? getNaijaLifeDisplayName() : prod.name}
                         </h3>
                         <div className="text-xs text-zinc-500 mt-1 font-mono">
-                          Release: {prod.id === 'naija-life' ? NAIJA_LIFE_RELEASE_DATE : prod.releaseDate}
+                          Release:{' '}
+                          {prod.id === 'naija-life'
+                            ? NAIJA_LIFE_RELEASE_DATE
+                            : prod.id === 'strngr'
+                            ? STRNGR_RELEASE_DATE
+                            : prod.id === 'apex-editor'
+                            ? 'TBD'
+                            : prod.releaseDate}
                         </div>
                       </div>
                     </div>
@@ -252,20 +271,6 @@ export const Products: React.FC<ProductsProps> = ({
                         </>
                       )}
 
-                      {prod.id === 'gangster-revolution' && setActiveTab && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveTab('gangster-revolution');
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
-                          }}
-                          className="px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium border border-white/[0.08] transition-colors flex items-center gap-1.5 cursor-pointer"
-                        >
-                          <Gamepad className="w-3.5 h-3.5 text-[#FF5500]" />
-                          <span>Game Hub</span>
-                        </button>
-                      )}
-
                       {prod.id === 'strngr' && setActiveTab && (
                         <button
                           type="button"
@@ -281,7 +286,6 @@ export const Products: React.FC<ProductsProps> = ({
                       )}
 
                       {prod.id !== 'naija-life' &&
-                        prod.id !== 'gangster-revolution' &&
                         prod.id !== 'strngr' &&
                         !(prod.isComingSoon || !prod.fileUrl) && (
                           <button
@@ -334,7 +338,7 @@ export const Products: React.FC<ProductsProps> = ({
                 <StrngrLogoMark size="md" />
                 <div className="space-y-0.5">
                   <div className="text-xs font-mono text-[#FF5500] font-semibold">
-                    Live Web App · Free
+                    Released {STRNGR_RELEASE_DATE} · Free Web App
                   </div>
                   <div className="text-sm font-bold text-white">
                     Instant Anonymous Random Chat
@@ -438,12 +442,17 @@ export const Products: React.FC<ProductsProps> = ({
               <div>
                 <span className="text-xs font-mono text-zinc-500">Access</span>
                 <div className="text-xl font-bold font-mono text-white">
-                  {selectedProductDetails.pricingType === 'tbd'
+                  {selectedProductDetails.id === 'naija-life' ||
+                  selectedProductDetails.id === 'strngr' ||
+                  selectedProductDetails.pricingType === 'free'
+                    ? 'FREE'
+                    : selectedProductDetails.id === 'apex-editor' &&
+                      (selectedProductDetails.pricingType === 'tbd' || launchPricing?.isPaused)
+                    ? 'TBD'
+                    : selectedProductDetails.pricingType === 'tbd'
                     ? 'TBD'
                     : selectedProductDetails.id === 'apex-editor' && launchPricing
                     ? launchPricing.priceDisplay
-                    : selectedProductDetails.pricingType === 'free'
-                    ? 'FREE'
                     : `₦${(selectedProductDetails.fixedPrice || 0).toLocaleString()}`}
                 </div>
               </div>
@@ -489,20 +498,6 @@ export const Products: React.FC<ProductsProps> = ({
                   </button>
                 )}
 
-                {selectedProductDetails.id === 'gangster-revolution' && setActiveTab && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedProductDetails(null);
-                      setActiveTab('gangster-revolution');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="px-5 py-2.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-white font-medium text-xs border border-white/[0.08] cursor-pointer transition-colors"
-                  >
-                    Game Hub
-                  </button>
-                )}
-
                 {selectedProductDetails.id === 'strngr' && (
                   <>
                     <a
@@ -531,7 +526,6 @@ export const Products: React.FC<ProductsProps> = ({
                 )}
 
                 {selectedProductDetails.id !== 'naija-life' &&
-                  selectedProductDetails.id !== 'gangster-revolution' &&
                   selectedProductDetails.id !== 'strngr' &&
                   selectedProductDetails.fileUrl && (
                     <button

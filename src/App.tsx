@@ -8,7 +8,6 @@ import { Home } from './pages/Home';
 import { Products } from './pages/Products';
 import { ApexEditor } from './pages/ApexEditor';
 import { ApexEditorDemo } from './pages/ApexEditorDemo';
-import { GangsterRevolution } from './pages/GangsterRevolution';
 import { NaijaLife } from './pages/NaijaLife';
 import { Strngr } from './pages/Strngr';
 import { About } from './pages/About';
@@ -180,7 +179,6 @@ export default function App() {
   };
 
   const apexEditorProduct = products.find((p) => p.id === 'apex-editor') || products[0] || null;
-  const gangsterRevolutionProduct = products.find((p) => p.id === 'gangster-revolution') || null;
   const naijaLifeProduct = products.find((p) => p.id === 'naija-life') || null;
   const strngrProduct = products.find((p) => p.id === 'strngr') || null;
 
@@ -274,14 +272,6 @@ export default function App() {
             {activeTab === 'apex-editor-demo' && (
               <ApexEditorDemo
                 product={apexEditorProduct}
-                settings={ownerSettings || undefined}
-                openDownloadModal={handleOpenDownloadModal}
-              />
-            )}
-
-            {activeTab === 'gangster-revolution' && (
-              <GangsterRevolution
-                product={gangsterRevolutionProduct}
                 settings={ownerSettings || undefined}
                 openDownloadModal={handleOpenDownloadModal}
               />

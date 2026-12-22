@@ -1183,9 +1183,9 @@ ${imageUrl ? `- Incorporate this featured picture URL in a prominent hero image 
         🚀 HIGHLIGHTS & PATCH BRIEFING
       </h3>
       <ul style="margin: 0; padding-left: 20px; color: #e5e7eb;">
-        <li style="margin-bottom: 8px;"><strong>Apex Editor Web Demo:</strong> Zero-latency GPU timeline, ultra-fast editing directly in browser.</li>
-        <li style="margin-bottom: 8px;"><strong>Gangster Revolution:</strong> Next-gen open world action engine entering active development.</li>
-        <li style="margin-bottom: 8px;"><strong>Syndicate Security:</strong> Multi-device identity protection and instant session management.</li>
+        <li style="margin-bottom: 8px;"><strong>Strngr:</strong> Instant anonymous random chat web app — live now at strngr-as.vercel.app.</li>
+        <li style="margin-bottom: 8px;"><strong>Naija Life:</strong> Free open-world life simulator launching January 16, 2027 (early access demo live).</li>
+        <li style="margin-bottom: 8px;"><strong>Apex Editor Web Demo:</strong> Development paused, but the interactive browser demo remains online.</li>
       </ul>
     </div>
 
@@ -1212,7 +1212,7 @@ ${imageUrl ? `- Incorporate this featured picture URL in a prominent hero image 
         previewText: preview,
         headline: subject,
         htmlContent,
-        textContent: `${subject}\n\n${preview}\n\nHighlights:\n- Apex Editor Web Demo\n- Gangster Revolution Engine\n- Syndicate Security\n\nVisit: https://apexsyndicate.com.ng\nFrom: Apex Syndicate <apexsyndicategr@gmail.com>`,
+        textContent: `${subject}\n\n${preview}\n\nHighlights:\n- Strngr (Live Now)\n- Naija Life (Free Early Access)\n- Apex Editor Web Demo\n\nVisit: https://apexsyndicate.com.ng\nFrom: Apex Syndicate <apexsyndicategr@gmail.com>`,
         suggestedTags: ['Apex Intel', 'Update', 'Studio'],
       };
     }

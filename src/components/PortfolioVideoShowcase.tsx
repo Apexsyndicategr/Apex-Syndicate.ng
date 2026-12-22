@@ -20,11 +20,11 @@ import {
   NAIJA_LIFE_RELEASE_DATE,
   STRNGR_APP_URL,
   STRNGR_LOGO_URL,
+  STRNGR_RELEASE_DATE,
   StrngrLogoMark,
   XavoraLogoMark,
   getNaijaLifeDisplayName,
 } from '../lib/brand';
-import gangsterRevImg from '../assets/images/gangster_revolution_art_1788292147475.jpg';
 import apexEditorImg from '../assets/images/apex_editor_demo_official_1787236453861.jpg';
 
 export interface PortfolioVideoShowcaseProps {
@@ -78,11 +78,11 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
       id: 'update-1-strngr',
       type: 'announcement',
       tag: 'Update 01',
-      badge: 'New Web App · Live Now',
+      badge: 'New Web App · Out Now',
       title: 'Strngr: Anonymous Random Chat',
       subtitle:
-        'Meet someone new in seconds with Strngr—an Omegle-style random chat web app built by Apex Syndicate. Zero sign-up, instant matching, fast Next skip, and smooth dark-mode performance across PC and mobile browsers.',
-      date: 'Live Now · Free',
+        `Released ${STRNGR_RELEASE_DATE}! Meet someone new in seconds with Strngr—an Omegle-style random chat web app built by Apex Syndicate. Zero sign-up, instant matching, fast Next skip, and smooth dark-mode performance across PC and mobile browsers.`,
+      date: `Released ${STRNGR_RELEASE_DATE} · Free`,
       picUrl: STRNGR_LOGO_URL,
       highlights: [
         'Omegle-Style Random Chat',
@@ -99,14 +99,14 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
       id: 'update-1-naija-life',
       type: 'game-reveal',
       tag: 'Update 02',
-      badge: 'Early Access Demo Out Now',
+      badge: 'Early Access Demo Out Now · Free',
       title: `${naijaTitle}: Early Access Demo`,
       subtitle:
-        `Play the early access alpha build of ${naijaTitle} directly in your browser. Mobile optimization is still in work and may lag heavily, while PC runs smoothly. Full release launches ${NAIJA_LIFE_RELEASE_DATE} with a complete map rework, when the name officially changes to Xavora.`,
-      date: `Release: ${NAIJA_LIFE_RELEASE_DATE}`,
+        `Play the free early access alpha build of ${naijaTitle} directly in your browser. Mobile optimization is still in work and may lag heavily, while PC runs smoothly. Full release launches ${NAIJA_LIFE_RELEASE_DATE} with a complete map rework, when the name officially changes to Xavora.`,
+      date: `Free Access · Release ${NAIJA_LIFE_RELEASE_DATE}`,
       picUrl: '/images/naija_life_hero.jpg',
       highlights: [
-        'Playable Web Alpha',
+        'Free Playable Web Alpha',
         `Full Release: ${NAIJA_LIFE_RELEASE_DATE}`,
         'Rebrands to Xavora on Launch',
         'PC Recommended · Mobile In Work',
@@ -120,17 +120,17 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
       id: 'update-2-apex-editor-demo',
       type: 'announcement',
       tag: 'Update 03',
-      badge: 'Milestone Release',
+      badge: 'Demo Live · Access TBD',
       title: 'Apex Editor Web Demo',
       subtitle:
-        'Experience the interactive Apex Editor sandbox directly in your browser—featuring a 60FPS canvas timeline, fast media workflows, and zero-latency architecture.',
-      date: 'Live Demo Available',
+        'Even while desktop development is paused, the interactive Apex Editor Web Demo remains usable right in your browser—featuring a 60FPS canvas timeline, fast media workflows, and zero-latency architecture.',
+      date: 'Demo Live · Full Release TBD',
       picUrl: apexEditorImg,
       highlights: [
         '60FPS Canvas Timeline',
         'Neural Upscaling',
         'Rust AST Core',
-        'Browser Sandbox',
+        'Browser Sandbox Live',
       ],
       primaryActionLabel: 'Try Apex Editor Demo',
       primaryActionTarget: 'apex-editor-demo',
@@ -138,40 +138,19 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
       secondaryActionTarget: 'apex-editor',
     },
     {
-      id: 'update-3-gangster-revolution',
-      type: 'game-reveal',
-      tag: 'Update 04',
-      badge: 'In Development',
-      title: 'Gangster Revolution',
-      subtitle:
-        'Open-world syndicate warfare, vehicular tuning, and story-driven heists set across interconnected city districts.',
-      date: 'Pre-Alpha · TBD',
-      picUrl: gangsterRevImg,
-      highlights: [
-        'Open-World Metropolis',
-        'Syndicate Turf Wars',
-        'High-Speed Driving',
-        'Tactical Heists',
-      ],
-      primaryActionLabel: 'View Game Hub',
-      primaryActionTarget: 'gangster-revolution',
-      secondaryActionLabel: 'All Products',
-      secondaryActionTarget: 'products',
-    },
-    {
       id: 'update-4-development-paused',
       type: 'status-pause',
-      tag: 'Update 05',
+      tag: 'Update 04',
       badge: 'Studio Notice · Dev Paused',
-      title: 'Development Temporarily Paused',
+      title: 'Apex Editor Development Paused',
       subtitle:
-        'Active production on Apex Editor and Gangster Revolution is currently paused. The interactive Apex Editor Web Demo remains online and free to explore in your browser.',
-      date: 'Production Paused',
+        'Active production on Apex Editor is currently paused with full release and access pricing TBD. However, the interactive Apex Editor Web Demo is still usable online, and both Strngr and Naija Life are live to explore.',
+      date: 'Dev Paused · Demo Still Usable',
       picUrl: apexEditorImg,
       highlights: [
         'Apex Editor Paused',
-        'Gangster Revolution Paused',
-        'Web Demo Still Online',
+        'Full Access: TBD',
+        'Web Demo Still Usable',
         'Strngr & Naija Life Live',
       ],
       primaryActionLabel: 'Try Apex Editor Demo',
@@ -646,7 +625,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
                   <h3 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
                     {stage === 1 && 'Engineered to Innovate'}
                     {stage === 2 && 'Apex Editor'}
-                    {stage === 3 && 'Gangster Revolution'}
+                    {stage === 3 && 'Strngr · Naija Life'}
                     {stage === 4 && 'apexsyndicate.com.ng'}
                   </h3>
                 </div>

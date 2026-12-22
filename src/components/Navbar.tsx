@@ -31,7 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'strngr', label: 'Strngr' },
     { id: 'naija-life', label: 'Naija Life' },
     { id: 'apex-editor', label: 'Apex Editor' },
-    { id: 'gangster-revolution', label: 'Gangster Revolution' },
     { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' },
   ];

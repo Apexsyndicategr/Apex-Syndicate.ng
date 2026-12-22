@@ -8,7 +8,7 @@
       "description": "Omegle-style anonymous random chat web app. Open the link, get paired instantly, and talk to strangers with zero sign-up.",
       "fullDescription": "Strngr is a lightweight, anonymous random chat web app built by Apex Syndicate and inspired by the classic simplicity of Omegle. Open the app right in your browser, get matched instantly one-on-one with someone new, and chat freely or skip to the next stranger in one click. No account registration, no downloads, and smooth dark-mode performance on both desktop and mobile.",
       "version": "v1.0.0 (Live)",
-      "releaseDate": "Live Now",
+      "releaseDate": "December 22, 2026",
       "isFeatured": true,
       "isPublished": true,
       "isComingSoon": false,
@@ -51,7 +51,7 @@
       "isFeatured": true,
       "isPublished": true,
       "isComingSoon": true,
-      "pricingType": "tbd",
+      "pricingType": "free",
       "fixedPrice": 0,
       "iconName": "Gamepad",
       "fileUrl": "",
@@ -86,12 +86,12 @@
       "category": "Editor",
       "description": "Powerful editing built for high-performance software development, creative media, and advanced scripting.",
       "fullDescription": "Apex Editor is the flagship software creation suite engineered by Apex Syndicate. Featuring GPU-accelerated canvas rendering, a zero-latency Rust processing core, built-in intelligent code assistance, customizable glassmorphic themes, multi-tab split workspaces, and native extension support.",
-      "version": "v2.4.0 (Coming Soon)",
-      "releaseDate": "Coming Soon",
+      "version": "v2.4.0 (Dev Paused)",
+      "releaseDate": "TBD",
       "isFeatured": true,
       "isPublished": true,
       "isComingSoon": true,
-      "pricingType": "launch",
+      "pricingType": "tbd",
       "iconName": "Terminal",
       "fileUrl": "",
       "fileSize": "Pending Build",
@@ -115,45 +115,7 @@
         "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=1200&q=80"
       ],
       "whatsNew": [
-        "Coming Soon! Final build upload pending by owner."
-      ]
-    },
-    {
-      "id": "gangster-revolution",
-      "slug": "gangster-revolution",
-      "name": "Gangster Revolution",
-      "category": "Games",
-      "description": "Next-generation open-world action game featuring intense storylines, syndicate warfare, and high-octane gameplay.",
-      "fullDescription": "Gangster Revolution is the explosive new game from Apex Syndicate. Dive into an immersive open-world city filled with syndicate turf wars, customizable vehicles, story missions, and realistic physics powered by Apex Games Engine.",
-      "version": "v1.0.0 (TBD)",
-      "releaseDate": "TBD",
-      "isFeatured": true,
-      "isPublished": true,
-      "isComingSoon": false,
-      "pricingType": "tbd",
-      "fixedPrice": 0,
-      "iconName": "Gamepad",
-      "fileUrl": "",
-      "fileSize": "Pending Build",
-      "systemRequirements": {
-        "os": "TBD",
-        "processor": "TBD",
-        "memory": "TBD",
-        "storage": "TBD"
-      },
-      "features": [
-        "Expansive Open-World Metropolis",
-        "Syndicate Turf Wars & Territory Control",
-        "Custom Vehicle Tuning & High-Octane Physics",
-        "Immersive Story Campaign & Online Syndicate Co-op",
-        "GPU Ray-Tracing & Hyper-Realistic Graphics"
-      ],
-      "screenshots": [
-        "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80"
-      ],
-      "whatsNew": [
-        "In active development! Official release date and specifications are To Be Determined (TBD)."
+        "Development is temporarily paused (full release & access TBD). The interactive Apex Editor Web Demo remains usable in your browser."
       ]
     }
   ],
@@ -176,11 +138,11 @@
         "title": "STRNGR IS LIVE: ANONYMOUS RANDOM CHAT",
         "category": "Strngr",
         "date": "2026-12-22",
-        "description": "Apex Syndicate just launched Strngr — a fast, modern Omegle-style web app for anonymous random chat with strangers. No sign-up, no downloads, just open https://strngr-as.vercel.app/ and start chatting on PC or mobile.",
+        "description": "Released December 22, 2026! Apex Syndicate launched Strngr — a fast, modern Omegle-style web app for anonymous random chat with strangers. No sign-up, no downloads, just open https://strngr-as.vercel.app/ and start chatting on PC or mobile.",
         "images": [
           "/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png"
         ],
-        "statusTag": "LIVE NOW"
+        "statusTag": "OUT NOW"
       },
       {
         "id": "update-naija-life-demo-out",
@@ -199,11 +161,22 @@
         "title": "THE APEX EDITOR DEMO IS OUT NOW!",
         "category": "Apex Editor",
         "date": "2026-08-20",
-        "description": "The official Apex Editor Web Demo is now LIVE! Explore the zero-latency GPU-accelerated video editing interface, AI media generation tools, 60FPS timeline workstation, and real-time Rust engine directly in your browser.",
+        "description": "Even while desktop development on Apex Editor is paused (access TBD), the interactive Apex Editor Web Demo remains usable in your browser! Explore the 60FPS timeline workstation and editor tools anytime.",
         "images": [
           "/images/apex_editor_demo_screenshot.jpg"
         ],
         "statusTag": "DEMO LIVE NOW"
+      },
+      {
+        "id": "update-apex-editor-paused",
+        "title": "Apex Editor: Development Temporarily Paused",
+        "category": "Apex Editor",
+        "date": "2026-09-19",
+        "description": "Active development on Apex Editor is currently paused and its full release & access are TBD. However, the interactive Apex Editor Web Demo is still 100% usable in your browser!",
+        "images": [
+          "/images/apex_editor_demo_screenshot.jpg"
+        ],
+        "statusTag": "DEV PAUSED"
       }
     ],
     "devUpdatePictures": [

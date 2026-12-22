@@ -54,19 +54,22 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({ pricing, onRefre
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
         <div>
           <div className="text-xs font-mono text-zinc-400 flex items-center gap-2">
-            <span className="text-[#FF5500] font-semibold">Launch Phase</span>
-            <span aria-hidden="true">·</span>
-            <span>Day {pricing.currentDayNumber}</span>
-            {pricing.isPaused && (
+            <span className="text-[#FF5500] font-semibold">Launch Status</span>
+            {pricing.isPaused ? (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="text-amber-400 font-medium">Paused</span>
+                <span className="text-amber-400 font-medium">Development Paused</span>
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>Day {pricing.currentDayNumber}</span>
               </>
             )}
           </div>
           <h3 className="text-lg md:text-xl font-bold text-white mt-1">
             {pricing.isPaused
-              ? 'Launch Timer Paused'
+              ? 'Development Paused · Release TBD'
               : isFree
               ? 'Free Launch Window Ends In'
               : isEarly
@@ -76,7 +79,7 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({ pricing, onRefre
         </div>
 
         <div className="px-4 py-2 rounded-lg bg-[#FF5500] text-black font-bold font-mono text-base tabular-nums shrink-0 w-fit">
-          {pricing.priceDisplay}
+          {pricing.isPaused ? 'TBD' : pricing.priceDisplay}
         </div>
       </div>
 

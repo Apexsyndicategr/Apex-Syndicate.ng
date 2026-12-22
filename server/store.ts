@@ -207,9 +207,9 @@ function getDefaultData(): StoreData {
           category: 'Strngr',
           date: '2026-12-22',
           description:
-            'Apex Syndicate just launched Strngr — a fast, modern Omegle-style web app for anonymous random chat with strangers. No sign-up, no downloads, just open https://strngr-as.vercel.app/ and start chatting on PC or mobile.',
+            'Released December 22, 2026! Apex Syndicate launched Strngr — a fast, modern Omegle-style web app for anonymous random chat with strangers. No sign-up, no downloads, just open https://strngr-as.vercel.app/ and start chatting on PC or mobile.',
           images: ['/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png'],
-          statusTag: 'LIVE NOW',
+          statusTag: 'OUT NOW',
         },
         {
           id: 'update-naija-life-announce',
@@ -217,20 +217,20 @@ function getDefaultData(): StoreData {
           category: 'Naija Life',
           date: '2026-10-13',
           description:
-            'Apex Syndicate officially announces NAIJA LIFE — our massive open-world life simulator inspired by the viral Lagos Life game, scaled across all 36 Nigerian states plus international travel to the UK, Canada, US, and UAE! Experience authentic street hustles, Danfo traffic, corporate titan empires, and cross-border flights. Everything is currently Coming Soon.',
+            'Apex Syndicate officially announces NAIJA LIFE — our massive open-world life simulator inspired by the viral Lagos Life game, scaled across all 36 Nigerian states plus international travel to the UK, Canada, US, and UAE! Free early access web demo is playable now ahead of the January 16, 2027 full release (rebrands to Xavora).',
           images: [
             '/images/naija_life_hero.jpg',
             '/images/naija_travel_hub.jpg',
           ],
-          statusTag: 'COMING SOON',
+          statusTag: 'EARLY ACCESS DEMO',
         },
         {
           id: 'update-apex-editor-paused',
-          title: 'Official Status: Development Temporarily Paused',
+          title: 'Apex Editor: Development Temporarily Paused',
           category: 'Apex Editor',
           date: '2026-09-19',
           description:
-            'Active development on both Apex Editor and Gangster Revolution is currently paused. However, the interactive Apex Editor Web Demo is still 100% available, online, and free to explore directly in your browser!',
+            'Active development on Apex Editor is currently paused and its full release & access are TBD. However, the interactive Apex Editor Web Demo is still 100% available, online, and usable directly in your browser!',
           images: ['/images/apex_editor_demo_screenshot.jpg'],
           statusTag: 'DEV PAUSED',
         },
@@ -318,7 +318,7 @@ function getDefaultData(): StoreData {
         fullDescription:
           'Strngr is a lightweight, anonymous random chat web app built by Apex Syndicate and inspired by the classic simplicity of Omegle. Open the app right in your browser, get matched instantly one-on-one with someone new, and chat freely or skip to the next stranger in one click. No account registration, no downloads, and smooth dark-mode performance on both desktop and mobile.',
         version: 'v1.0.0 (Live)',
-        releaseDate: 'Live Now',
+        releaseDate: 'December 22, 2026',
         isFeatured: true,
         isPublished: true,
         isComingSoon: false,
@@ -361,7 +361,7 @@ function getDefaultData(): StoreData {
         isFeatured: true,
         isPublished: true,
         isComingSoon: true,
-        pricingType: 'tbd',
+        pricingType: 'free',
         fixedPrice: 0,
         iconName: 'Gamepad',
         fileUrl: '',
@@ -398,12 +398,12 @@ function getDefaultData(): StoreData {
           'Powerful editing built for high-performance software development, creative media, and advanced scripting.',
         fullDescription:
           'Apex Editor is the flagship software creation suite engineered by Apex Syndicate. Featuring GPU-accelerated canvas rendering, a zero-latency Rust processing core, built-in intelligent code assistance, customizable glassmorphic themes, multi-tab split workspaces, and native extension support.',
-        version: 'v2.4.0 (Coming Soon)',
-        releaseDate: 'Coming Soon',
+        version: 'v2.4.0 (Dev Paused)',
+        releaseDate: 'TBD',
         isFeatured: true,
         isPublished: true,
         isComingSoon: true,
-        pricingType: 'launch',
+        pricingType: 'tbd',
         iconName: 'Terminal',
         fileUrl: '',
         fileSize: 'Pending Build',
@@ -427,47 +427,7 @@ function getDefaultData(): StoreData {
           'https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=1200&q=80',
         ],
         whatsNew: [
-          'Coming Soon! Final build upload pending by owner.',
-        ],
-      },
-      {
-        id: 'gangster-revolution',
-        slug: 'gangster-revolution',
-        name: 'Gangster Revolution',
-        category: 'Games',
-        description:
-          'Next-generation open-world action game featuring intense storylines, syndicate warfare, and high-octane gameplay.',
-        fullDescription:
-          'Gangster Revolution is the explosive new game from Apex Syndicate. Dive into an immersive open-world city filled with syndicate turf wars, customizable vehicles, story missions, and realistic physics powered by Apex Games Engine.',
-        version: 'v1.0.0 (TBD)',
-        releaseDate: 'TBD',
-        isFeatured: true,
-        isPublished: true,
-        isComingSoon: false,
-        pricingType: 'tbd',
-        fixedPrice: 0,
-        iconName: 'Gamepad',
-        fileUrl: '',
-        fileSize: 'Pending Build',
-        systemRequirements: {
-          os: 'TBD',
-          processor: 'TBD',
-          memory: 'TBD',
-          storage: 'TBD',
-        },
-        features: [
-          'Expansive Open-World Metropolis',
-          'Syndicate Turf Wars & Territory Control',
-          'Custom Vehicle Tuning & High-Octane Physics',
-          'Immersive Story Campaign & Online Syndicate Co-op',
-          'GPU Ray-Tracing & Hyper-Realistic Graphics',
-        ],
-        screenshots: [
-          'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80',
-        ],
-        whatsNew: [
-          'In active development! Official release date and specifications are To Be Determined (TBD).',
+          'Development is temporarily paused (full release & access TBD). The interactive Apex Editor Web Demo remains usable in your browser.',
         ],
       },
     ],
@@ -580,8 +540,35 @@ class Store {
         const loadedSessions: UserSession[] = parsed.userSessions || [];
         const loadedSecurityAlerts: SecurityAlert[] = parsed.securityAlerts || [];
 
+        if (loadedSettings.devUpdates) {
+          loadedSettings.devUpdates = loadedSettings.devUpdates
+            .filter(
+              (u: any) =>
+                u.category !== 'Gangster Revolution' &&
+                !String(u.title || '').toLowerCase().includes('gangster revolution')
+            )
+            .map((u: any) => {
+              if (u.id === 'update-apex-editor-paused') {
+                return {
+                  ...u,
+                  title: 'Apex Editor: Development Temporarily Paused',
+                  description:
+                    'Active development on Apex Editor is currently paused and its full release & access are TBD. However, the interactive Apex Editor Web Demo is still 100% available, online, and usable directly in your browser!',
+                };
+              }
+              return u;
+            });
+        }
+        if (loadedSettings.devUpdatePictures) {
+          loadedSettings.devUpdatePictures = loadedSettings.devUpdatePictures.filter(
+            (p: any) =>
+              p.category !== 'Gangster Revolution' &&
+              !String(p.title || '').toLowerCase().includes('gangster revolution')
+          );
+        }
+
         let loadedProducts: Product[] = (parsed.products || defaultState.products).filter(
-          (p: Product) => p.id !== 'apex-xi-2027'
+          (p: Product) => p.id !== 'apex-xi-2027' && p.id !== 'gangster-revolution'
         );
         const naijaDefault = defaultState.products.find((p) => p.id === 'naija-life');
         if (naijaDefault && !loadedProducts.some((p) => p.id === 'naija-life')) {
@@ -591,13 +578,8 @@ class Store {
           if (idx !== -1) {
             loadedProducts[idx].systemRequirements = naijaDefault.systemRequirements;
             loadedProducts[idx].externalUrl = naijaDefault.externalUrl || 'https://naijalife-rpg.vercel.app';
-            if (
-              !loadedProducts[idx].releaseDate ||
-              loadedProducts[idx].releaseDate === 'Coming Soon' ||
-              loadedProducts[idx].releaseDate === 'TBD'
-            ) {
-              loadedProducts[idx].releaseDate = naijaDefault.releaseDate;
-            }
+            loadedProducts[idx].pricingType = 'free';
+            loadedProducts[idx].releaseDate = naijaDefault.releaseDate;
           }
         }
 
@@ -609,6 +591,19 @@ class Store {
           if (sIdx !== -1) {
             loadedProducts[sIdx].logoUrl = strngrDefault.logoUrl;
             loadedProducts[sIdx].externalUrl = strngrDefault.externalUrl || 'https://strngr-as.vercel.app/';
+            loadedProducts[sIdx].pricingType = 'free';
+            loadedProducts[sIdx].releaseDate = 'December 22, 2026';
+          }
+        }
+
+        const apexEditorDefault = defaultState.products.find((p) => p.id === 'apex-editor');
+        if (apexEditorDefault) {
+          const aIdx = loadedProducts.findIndex((p) => p.id === 'apex-editor');
+          if (aIdx !== -1) {
+            loadedProducts[aIdx].pricingType = 'tbd';
+            loadedProducts[aIdx].releaseDate = 'TBD';
+            loadedProducts[aIdx].version = 'v2.4.0 (Dev Paused)';
+            loadedProducts[aIdx].whatsNew = apexEditorDefault.whatsNew;
           }
         }
 

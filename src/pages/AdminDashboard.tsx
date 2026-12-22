@@ -334,13 +334,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   // New Picture Form State
   const [newPicTitle, setNewPicTitle] = useState('');
   const [newPicCaption, setNewPicCaption] = useState('');
-  const [newPicCategory, setNewPicCategory] = useState<'Apex Editor' | 'Gangster Revolution' | 'Syndicate Studio' | 'General'>('Apex Editor');
+  const [newPicCategory, setNewPicCategory] = useState<'Strngr' | 'Naija Life' | 'Apex Editor' | 'Syndicate Studio' | 'General'>('Apex Editor');
   const [newPicUrl, setNewPicUrl] = useState('');
   const [isUploadingPic, setIsUploadingPic] = useState(false);
 
   // New Dev Update Post Form State
   const [newUpdateTitle, setNewUpdateTitle] = useState('');
-  const [newUpdateCategory, setNewUpdateCategory] = useState<'Apex Editor' | 'Gangster Revolution' | 'Syndicate Studio' | 'General'>('Apex Editor');
+  const [newUpdateCategory, setNewUpdateCategory] = useState<'Strngr' | 'Naija Life' | 'Apex Editor' | 'Syndicate Studio' | 'General'>('Apex Editor');
   const [newUpdateStatusTag, setNewUpdateStatusTag] = useState('ENGINE FEATURE ACTIVE');
   const [newUpdateDesc, setNewUpdateDesc] = useState('');
   const [newUpdateAttachedPics, setNewUpdateAttachedPics] = useState<string[]>([]);
@@ -3136,187 +3136,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </div>
                 </div>
 
-                {/* GANGSTER REVOLUTION GAME LAUNCH & SPECS CONFIGURATION */}
-                <div className="pt-6 border-t border-white/10 space-y-6">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                      <h3 className="text-lg font-black text-white uppercase tracking-wider flex items-center gap-2">
-                        <Gamepad2 className="w-5 h-5 text-red-500" /> GANGSTER REVOLUTION LAUNCH & SPECIFICATIONS
-                      </h3>
-                      <p className="text-xs text-gray-400 mt-0.5">
-                        Configure target release window, build status, and PC system hardware requirements.
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={handleResetGangsterSpecsToTbd}
-                      className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-[11px] font-bold uppercase flex items-center gap-1.5 border border-white/10 shrink-0"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" /> RESET ALL SPECS TO TBD
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-gray-300 font-bold uppercase text-xs mb-1">
-                        Game Launch Window / Date
-                      </label>
-                      <input
-                        type="text"
-                        value={gangsterRevolutionLaunchDate}
-                        onChange={(e) => setGangsterRevolutionLaunchDate(e.target.value)}
-                        placeholder="e.g. TBD, Q4 2026, or Coming Soon"
-                        className="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-gray-300 font-bold uppercase text-xs mb-1">
-                        Development Status Label
-                      </label>
-                      <input
-                        type="text"
-                        value={gangsterRevolutionStatus}
-                        onChange={(e) => setGangsterRevolutionStatus(e.target.value)}
-                        placeholder="e.g. PRE-ALPHA BUILD • IN DEVELOPMENT"
-                        className="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Minimum System Requirements */}
-                  <div className="p-5 rounded-2xl bg-black/50 border border-white/10 space-y-4">
-                    <h4 className="text-xs font-extrabold text-[#FF6321] uppercase tracking-wider font-mono">
-                      MINIMUM SYSTEM REQUIREMENTS (OR TBD)
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">OS</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.minOs}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, minOs: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">Processor</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.minProcessor}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, minProcessor: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">Memory</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.minMemory}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, minMemory: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">Graphics</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.minGraphics}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, minGraphics: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">DirectX</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.minDirectX}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, minDirectX: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">Storage</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.minStorage}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, minStorage: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Recommended System Requirements */}
-                  <div className="p-5 rounded-2xl bg-black/50 border border-white/10 space-y-4">
-                    <h4 className="text-xs font-extrabold text-emerald-400 uppercase tracking-wider font-mono">
-                      RECOMMENDED SYSTEM REQUIREMENTS (OR TBD)
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">OS</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.recOs}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, recOs: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">Processor</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.recProcessor}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, recProcessor: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">Memory</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.recMemory}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, recMemory: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">Graphics</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.recGraphics}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, recGraphics: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">DirectX</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.recDirectX}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, recDirectX: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-gray-400 text-[10px] uppercase font-mono mb-1">Storage</label>
-                        <input
-                          type="text"
-                          value={gangsterSpecs.recStorage}
-                          onChange={(e) => setGangsterSpecs({ ...gangsterSpecs, recStorage: e.target.value })}
-                          className="w-full px-3 py-2 rounded-lg bg-black/80 border border-white/10 text-white text-xs font-mono focus:outline-none"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
+                <div className="pt-4 border-t border-white/10">
                   <button
                     type="button"
                     onClick={handleSaveSettingsSubmit}
-                    className="w-full py-4 rounded-xl bg-gradient-to-r from-red-600 via-[#FF6321] to-amber-500 hover:opacity-90 text-black font-extrabold text-xs uppercase tracking-widest shadow-[0_0_25px_rgba(255,99,33,0.35)]"
+                    className="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF6321] to-amber-500 hover:opacity-90 text-black font-extrabold text-xs uppercase tracking-widest shadow-[0_0_25px_rgba(255,99,33,0.35)]"
                   >
-                    PUBLISH GANGSTER REVOLUTION & DEMO CONFIGURATION LIVE
+                    PUBLISH DEMO CONFIGURATION LIVE
                   </button>
                 </div>
               </div>
@@ -3380,7 +3206,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                     <div className="text-xs font-mono text-gray-400 text-left sm:text-right space-y-0.5">
                       <div>Founder: <strong className="text-white font-bold">OKERE CHIEMEKA</strong></div>
-                      <div>Projects: <strong className="text-white font-bold">Apex Editor & Gangster Revolution</strong></div>
+                      <div>Projects: <strong className="text-white font-bold">Strngr, Naija Life & Apex Editor</strong></div>
                     </div>
                   </div>
 
@@ -3603,8 +3429,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               onChange={(e) => setNewPicCategory(e.target.value as any)}
                               className="w-full px-3 py-2 rounded-xl bg-black/80 border border-white/20 text-white text-xs mt-1 focus:outline-none focus:border-[#FF6321]"
                             >
+                              <option value="Strngr">Strngr</option>
+                              <option value="Naija Life">Naija Life</option>
                               <option value="Apex Editor">Apex Editor</option>
-                              <option value="Gangster Revolution">Gangster Revolution</option>
                               <option value="Syndicate Studio">Syndicate Studio</option>
                               <option value="General">General</option>
                             </select>
@@ -3769,7 +3596,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </div>
                           <div className="flex items-center justify-between text-[11px] text-gray-400">
                             <span>Projects:</span>
-                            <span className="text-white font-bold">Apex Editor & Gangster Revolution</span>
+                            <span className="text-white font-bold">Strngr, Naija Life & Apex Editor</span>
                           </div>
                         </div>
                       </div>

@@ -518,6 +518,10 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
             <span className="font-semibold text-white">TBD</span>
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span className="text-zinc-400">Access</span>
+            <span className="font-semibold text-[#FF5500]">FREE</span>
+          </div>
+          <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Current Build Status</span>
             <span className="font-semibold text-white">
               Early Access Web Demo Out Now (Full Release {NAIJA_LIFE_RELEASE_DATE})

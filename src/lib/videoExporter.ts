@@ -208,7 +208,7 @@ export function drawKineticFrame(ctx: CanvasRenderingContext2D, time: number, wi
 
       ctx.fillStyle = '#1e293b';
       ctx.font = 'bold 22px sans-serif';
-      ctx.fillText('Looking for Apex Editor or Gangster Revolution?', -225, 20);
+      ctx.fillText('Looking for Strngr, Naija Life, or Apex Editor?', -225, 20);
 
       // Low Battery Popup below (if > 4.2s)
       if (time >= 4.2) {
@@ -312,11 +312,11 @@ export function drawKineticFrame(ctx: CanvasRenderingContext2D, time: number, wi
   }
 
   // -------------------------------------------------------------
-  // STAGE 3: DARK MODE & GANGSTER REVOLUTION GAME (8.5s to 14.0s)
+  // STAGE 3: STRNGR & NAIJA LIFE (8.5s to 14.0s)
   // -------------------------------------------------------------
   else if (time < 14.0) {
     if (time < 10.2) {
-      // 8.5 - 10.2s: "I CREATE NEXT-GEN GAMES"
+      // 8.5 - 10.2s: "I CREATE APPS & GAMES"
       ctx.save();
       ctx.translate(width / 2, height / 2);
       ctx.textAlign = 'center';
@@ -325,14 +325,14 @@ export function drawKineticFrame(ctx: CanvasRenderingContext2D, time: number, wi
       ctx.fillStyle = '#ffffff';
       ctx.fillText('I CREATE', 0, -50);
       ctx.fillStyle = '#ff6321';
-      ctx.fillText('NEXT-GEN GAMES', 0, 40);
+      ctx.fillText('APPS & GAMES', 0, 40);
 
       ctx.font = 'bold 22px monospace';
       ctx.fillStyle = '#fbbf24';
-      ctx.fillText('🔥 DEVELOPED BY APEX SYNDICATE 🔥', 0, 125);
+      ctx.fillText('BUILT BY APEX SYNDICATE', 0, 125);
       ctx.restore();
     } else {
-      // 10.2 - 14.0s: Gangster Revolution Characters & Features
+      // 10.2 - 14.0s: Strngr & Naija Life Highlights
       ctx.save();
       ctx.translate(width / 2, height / 2);
 
@@ -347,42 +347,26 @@ export function drawKineticFrame(ctx: CanvasRenderingContext2D, time: number, wi
       ctx.fillStyle = '#ff6321';
       ctx.font = '900 24px monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('🎮 GANGSTER REVOLUTION', -390, -177);
+      ctx.fillText('APEX SYNDICATE RELEASES', -390, -177);
 
       ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 22px sans-serif';
+      ctx.font = 'bold 20px sans-serif';
       ctx.textAlign = 'right';
-      ctx.fillText('WANTED: ★★★★★', 390, -177);
+      ctx.fillText('LIVE NOW', 390, -177);
 
-      // Determine active protagonist based on sub-time
-      const charStep = Math.floor((time - 10.2) / 1.25);
-      const isMarcus = charStep === 0;
-      const isLaura = charStep === 1;
-      const isJohn = charStep >= 2;
-
-      // Character Card
-      let themeColor = '#10b981';
-      let heroTitle = 'PROTAGONIST #1: MARCUS (NIGERIA 🇳🇬)';
-      let heroTag = 'STARTING HERO • LAGOS TURF';
-      let heroDesc = 'Starts in Nigeria. Unlocks Laura & John as the crime syndicate expands across continents!';
-      let stat1 = 'STEALTH RATING: 95%';
-      let stat2 = 'LAGOS CASH: $2,850,000';
-
-      if (isLaura) {
-        themeColor = '#ef4444';
-        heroTitle = 'PROTAGONIST #2: LAURA (CANADA 🇨🇦)';
-        heroTag = 'UNLOCKED SECOND • SNOW OPEN-WORLD';
-        heroDesc = 'Canadian open-world snow regions. Tactical sniper missions & armored bank vault raids.';
-        stat1 = 'SNIPER ACCURACY: 98%';
-        stat2 = 'SNOW MOBILITY: 92%';
-      } else if (isJohn) {
-        themeColor = '#3b82f6';
-        heroTitle = 'PROTAGONIST #3: JOHN (NEW YORK 🇺🇸)';
-        heroTag = 'NYC PENTHOUSE HQ • CREW LEADER';
-        heroDesc = 'Unlocked last. Primary home in New York City with penthouse safehouses & syndicate warfare.';
-        stat1 = 'CREW LEADERSHIP: 100%';
-        stat2 = 'NYC HQ: ACTIVE';
-      }
+      const isNaijaSlide = time >= 12.1;
+      const themeColor = isNaijaSlide ? '#10b981' : '#38bdf8';
+      const heroTitle = isNaijaSlide
+        ? 'NAIJA LIFE (EARLY ACCESS DEMO)'
+        : 'STRNGR (OUT DEC 22, 2026)';
+      const heroTag = isNaijaSlide
+        ? 'FREE ACCESS • FULL RELEASE JAN 16, 2027 (XAVORA)'
+        : 'ANONYMOUS RANDOM CHAT • FREE IN BROWSER';
+      const heroDesc = isNaijaSlide
+        ? 'Open-world Nigeria simulator across all 36 states plus international travel.'
+        : 'Omegle-style instant random chat with zero sign-up at strngr-as.vercel.app.';
+      const stat1 = isNaijaSlide ? 'ACCESS: FREE' : 'RELEASE: DEC 22, 2026';
+      const stat2 = isNaijaSlide ? 'DEMO: NAIJALIFE-RPG.VERCEL.APP' : 'LINK: STRNGR-AS.VERCEL.APP';
 
       ctx.fillStyle = 'rgba(10, 10, 18, 0.95)';
       ctx.strokeStyle = themeColor;
@@ -406,9 +390,9 @@ export function drawKineticFrame(ctx: CanvasRenderingContext2D, time: number, wi
 
       // Stats
       ctx.fillStyle = themeColor;
-      ctx.font = 'bold 16px monospace';
+      ctx.font = 'bold 15px monospace';
       ctx.fillText(stat1, -390, 10);
-      ctx.fillText(stat2, 50, 10);
+      ctx.fillText(stat2, -30, 10);
 
       // Feature Badges
       ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
@@ -421,7 +405,7 @@ export function drawKineticFrame(ctx: CanvasRenderingContext2D, time: number, wi
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 13px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('✈️ Flight Booking  •  ⛽ Realistic Fuel  •  🎯 Crew Territory  •  🔒 Encrypted Profiles', 0, 92);
+      ctx.fillText('Strngr Out Dec 22, 2026  •  Naija Life Demo Live  •  Apex Editor Demo Usable', 0, 92);
 
       // Bottom banner
       ctx.fillStyle = '#ff6321';
@@ -429,7 +413,7 @@ export function drawKineticFrame(ctx: CanvasRenderingContext2D, time: number, wi
       ctx.fill();
       ctx.fillStyle = '#000000';
       ctx.font = '900 18px monospace';
-      ctx.fillText('🎮 GANGSTER REVOLUTION • RELEASE DATE TBD!', 0, 153);
+      ctx.fillText('APEXSYNDICATE.COM.NG', 0, 153);
 
       ctx.restore();
     }

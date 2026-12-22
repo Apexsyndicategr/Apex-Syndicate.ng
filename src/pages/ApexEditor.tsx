@@ -43,12 +43,10 @@ export const ApexEditor: React.FC<ApexEditorProps> = ({
             <span className="text-[#FF5500] font-semibold">Flagship Software</span>
             <span aria-hidden="true">·</span>
             <span>Version {product.version}</span>
-            {(product.isComingSoon || product.releaseDate === 'Coming Soon') && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>Coming Soon</span>
-              </>
-            )}
+            <span aria-hidden="true">·</span>
+            <span className="text-amber-400 font-medium">Development Paused</span>
+            <span aria-hidden="true">·</span>
+            <span>Access: TBD</span>
           </div>
 
           <div className="space-y-4 max-w-3xl">
@@ -79,9 +77,9 @@ export const ApexEditor: React.FC<ApexEditorProps> = ({
             {product.isComingSoon || !product.fileUrl ? (
               <div className="px-6 py-3.5 rounded-lg bg-[#111114] border border-white/[0.08] text-zinc-300 font-mono text-xs flex items-center justify-center gap-2.5">
                 <Clock className="w-4 h-4 text-[#FF5500]" />
-                <span>Desktop Release: Coming Soon</span>
+                <span>Desktop Release: Not Yet Out (Dev Paused)</span>
                 <span className="text-[#FF5500] font-semibold">
-                  ({launchPricing ? launchPricing.priceDisplay : 'FREE LAUNCH'})
+                  (Access: {product.pricingType === 'tbd' || launchPricing?.isPaused ? 'TBD' : launchPricing?.priceDisplay || 'TBD'})
                 </span>
               </div>
             ) : (

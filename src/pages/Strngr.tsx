@@ -12,7 +12,12 @@ import {
   SkipForward,
   Check,
 } from 'lucide-react';
-import { STRNGR_APP_URL, STRNGR_LOGO_URL, StrngrLogoMark } from '../lib/brand';
+import {
+  STRNGR_APP_URL,
+  STRNGR_LOGO_URL,
+  STRNGR_RELEASE_DATE,
+  StrngrLogoMark,
+} from '../lib/brand';
 
 interface StrngrProps {
   product?: Product | null;
@@ -100,7 +105,7 @@ export const Strngr: React.FC<StrngrProps> = ({
             <div className="text-xs font-mono text-zinc-400 flex flex-wrap items-center justify-center gap-2">
               <span className="text-[#FF5500] font-semibold">Apex Syndicate Web App</span>
               <span aria-hidden="true">·</span>
-              <span>Live Now</span>
+              <span>Released {STRNGR_RELEASE_DATE}</span>
               <span aria-hidden="true">·</span>
               <span className="text-white">Free in Browser</span>
             </div>
@@ -252,8 +257,12 @@ export const Strngr: React.FC<StrngrProps> = ({
             </span>
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span className="text-zinc-400">Release Date</span>
+            <span className="font-semibold text-white">{STRNGR_RELEASE_DATE}</span>
+          </div>
+          <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Status</span>
-            <span className="font-semibold text-white">Live &amp; Free to Use</span>
+            <span className="font-semibold text-white">Out Now · Free to Use</span>
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Live Link</span>

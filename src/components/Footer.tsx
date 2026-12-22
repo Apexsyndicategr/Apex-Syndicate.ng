@@ -66,15 +66,6 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => navigate('gangster-revolution')}
-                  className="hover:text-[#FF5500] transition-colors cursor-pointer"
-                >
-                  Gangster Revolution
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
                   onClick={() => navigate('products')}
                   className="hover:text-[#FF5500] transition-colors cursor-pointer"
                 >

@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   AlertTriangle,
   Play,
-  Monitor,
-  Smartphone,
+  MonitorSmartphone,
   ExternalLink,
   X,
   Compass,
@@ -18,47 +17,11 @@ interface NaijaLifeWarningModalProps {
   gameUrl?: string;
 }
 
-function detectIsMobileOrTablet(): boolean {
-  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
-
-  const ua = (navigator.userAgent || navigator.vendor || (window as any).opera || '').toLowerCase();
-  const mobileKeywords = [
-    'android',
-    'webos',
-    'iphone',
-    'ipad',
-    'ipod',
-    'blackberry',
-    'iemobile',
-    'opera mini',
-    'mobile',
-    'tablet',
-    'silk',
-    'kindle',
-    'fennec',
-    'windows phone',
-    'samsungbrowser',
-  ];
-
-  const hasMobileUA = mobileKeywords.some((keyword) => ua.includes(keyword));
-  const isIpadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-  const isTouchDevice = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
-  const isSmallScreen = window.innerWidth < 1024;
-
-  return hasMobileUA || isIpadOS || (isTouchDevice && isSmallScreen);
-}
-
 export const NaijaLifeWarningModal: React.FC<NaijaLifeWarningModalProps> = ({
   isOpen,
   onClose,
   gameUrl = 'https://naijalife-rpg.vercel.app',
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(false);
-
-  useEffect(() => {
-    setIsMobile(detectIsMobileOrTablet());
-  }, [isOpen]);
-
   useEffect(() => {
     if (!isOpen) return;
 
@@ -135,32 +98,18 @@ export const NaijaLifeWarningModal: React.FC<NaijaLifeWarningModalProps> = ({
 
             {/* Body */}
             <div className="p-6 space-y-4 max-h-[62vh] overflow-y-auto">
-              {/* Device Detection Callout */}
-              {isMobile ? (
-                <div className="p-4 rounded-xl bg-red-950/35 border border-red-500/40 flex items-start gap-3">
-                  <Smartphone className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                  <div className="space-y-1">
-                    <p className="text-sm font-semibold text-red-300">
-                      Mobile Device Detected — Heavy Lag Expected
-                    </p>
-                    <p className="text-xs text-zinc-300 leading-relaxed">
-                      The mobile version is still in active development and is not yet optimized. Playing on a phone or tablet will lag heavily. Switch to a PC or laptop browser for smooth performance.
-                    </p>
-                  </div>
+              {/* All Devices Supported Callout */}
+              <div className="p-4 rounded-xl bg-[#FF5500]/10 border border-[#FF5500]/30 flex items-start gap-3">
+                <MonitorSmartphone className="w-5 h-5 text-[#FF5500] shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="text-sm font-semibold text-white">
+                    All Devices Supported — PC, Mobile, Tablet &amp; Web
+                  </p>
+                  <p className="text-xs text-zinc-300 leading-relaxed">
+                    The web build works across all devices right in your browser—jump in from your phone, tablet, or computer.
+                  </p>
                 </div>
-              ) : (
-                <div className="p-4 rounded-xl bg-[#FF5500]/10 border border-[#FF5500]/30 flex items-start gap-3">
-                  <Monitor className="w-5 h-5 text-[#FF5500] shrink-0 mt-0.5" />
-                  <div className="space-y-1">
-                    <p className="text-sm font-semibold text-white">
-                      Desktop Browser Detected — Recommended Setup
-                    </p>
-                    <p className="text-xs text-zinc-300 leading-relaxed">
-                      The web build is tuned for desktop browsers and runs well on PC with keyboard and mouse.
-                    </p>
-                  </div>
-                </div>
-              )}
+              </div>
 
               <div className="divide-y divide-white/[0.06] border border-white/[0.08] rounded-xl bg-[#09090b]">
                 <div className="p-4 flex items-start gap-3">
@@ -176,13 +125,13 @@ export const NaijaLifeWarningModal: React.FC<NaijaLifeWarningModalProps> = ({
                 </div>
 
                 <div className="p-4 flex items-start gap-3">
-                  <Monitor className="w-4 h-4 text-[#FF5500] shrink-0 mt-0.5" />
+                  <MonitorSmartphone className="w-4 h-4 text-[#FF5500] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <h4 className="text-sm font-semibold text-white">
-                      2. PC Works Well · Mobile Still In Progress
+                      2. Playable on All Devices
                     </h4>
                     <p className="text-xs text-zinc-400 leading-relaxed">
-                      Performance is solid on PC browsers, while mobile optimization is still underway and will lag significantly on phones.
+                      PC, mobile, and tablet browsers are all supported—play smoothly straight from whichever device you are using.
                     </p>
                   </div>
                 </div>

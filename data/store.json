@@ -199,7 +199,7 @@
         "title": "NAIJA LIFE: EARLY ACCESS DEMO IS OUT!",
         "category": "Naija Life",
         "date": "2026-10-21",
-        "description": "Play the early access alpha build of Naija Life directly in your web browser! Experience the open-world Nigeria simulation across all 36 states and international travel (\"Japa\"). Important note: Mobile version is still in active development and will experience heavy lag, but runs smoothly on PC. Map design and urban grid systems are getting a complete full-production rework.",
+        "description": "Play the early access alpha build of Naija Life directly in your web browser! Experience the open-world Nigeria simulation across all 36 states and international travel (\"Japa\"). Playable on all devices — PC, mobile, and tablet browsers. Map design and urban grid systems are getting a complete full-production rework.",
         "images": [
           "/images/naija_life_hero.jpg",
           "/images/naija_travel_hub.jpg"
@@ -250,7 +250,7 @@
         "id": "pic-naija-life-demo",
         "url": "/images/naija_life_hero.jpg",
         "title": "NAIJA LIFE: EARLY ACCESS DEMO IS OUT!",
-        "caption": "Playable early access alpha web build is live now at naijalife-rpg.vercel.app! PC recommended for best performance.",
+        "caption": "Playable early access alpha web build is live now at naijalife-rpg.vercel.app! Works on all devices — PC, mobile, and tablet.",
         "category": "Naija Life",
         "createdAt": "Live Now"
       },

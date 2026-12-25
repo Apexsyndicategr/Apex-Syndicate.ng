@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Product, LaunchPricingInfo, OwnerSettings, CustomTab } from './types';
 import { fetchProducts, fetchLaunchPricing, fetchPaymentSettings, fetchPublicSettings, trackVisitApi } from './lib/api';
 import { loadClientData } from './lib/clientStore';
@@ -19,6 +19,7 @@ import { AdminLoginModal } from './pages/AdminLoginModal';
 import { DownloadModal } from './components/DownloadModal';
 import { AnimatedBackground } from './components/AnimatedBackground';
 import { ApexEditorFullscreenLauncher } from './components/ApexEditorFullscreenLauncher';
+import { SiteIntro } from './components/SiteIntro';
 import { motion, AnimatePresence } from 'motion/react';
 import { FileText } from 'lucide-react';
 
@@ -27,6 +28,10 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [launchPricing, setLaunchPricing] = useState<LaunchPricingInfo | null>(null);
   const [ownerSettings, setOwnerSettings] = useState<OwnerSettings | null>(null);
+  const [showIntro, setShowIntro] = useState<boolean>(true);
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
 
   // Check if URL requests standalone fullscreen demo player (?demo=fullscreen or /demo)
   const [isFullscreenDemoMode, setIsFullscreenDemoMode] = useState<boolean>(() => {
@@ -212,6 +217,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-[#FF5500] selection:text-white relative overflow-x-hidden">
+      {/* Unskippable Animated Studio Intro */}
+      {showIntro && <SiteIntro onComplete={handleIntroComplete} />}
+
       {/* Subtle architectural studio background */}
       <AnimatedBackground />
 

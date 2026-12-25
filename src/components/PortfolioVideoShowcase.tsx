@@ -129,14 +129,14 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
       badge: 'Early Access Demo Out Now · Free',
       title: `${naijaTitle}: Early Access Demo`,
       subtitle:
-        `Play the free early access alpha build of ${naijaTitle} directly in your browser. Mobile optimization is still in work and may lag heavily, while PC runs smoothly. Full release launches ${NAIJA_LIFE_RELEASE_DATE} with a complete map rework, when the name officially changes to Xavora.`,
+        `Play the free early access alpha build of ${naijaTitle} directly in your browser. Works across all devices—PC, mobile, and tablet. Full release launches ${NAIJA_LIFE_RELEASE_DATE} with a complete map rework, when the name officially changes to Xavora.`,
       date: `Free Access · Release ${NAIJA_LIFE_RELEASE_DATE}`,
       picUrl: '/images/naija_life_hero.jpg',
       highlights: [
         'Free Playable Web Alpha',
         `Full Release: ${NAIJA_LIFE_RELEASE_DATE}`,
         'Rebrands to Xavora on Launch',
-        'PC Recommended · Mobile In Work',
+        'Works on All Devices',
       ],
       primaryActionLabel: 'Play Early Access Demo',
       primaryActionTarget: 'naija-life-warning',

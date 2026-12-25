@@ -188,7 +188,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
             </div>
 
             <div className="text-xs font-mono text-zinc-500">
-              Full Release: <span className="text-zinc-300">{NAIJA_LIFE_RELEASE_DATE}</span> · Web Browser Alpha · PC Recommended
+              Full Release: <span className="text-zinc-300">{NAIJA_LIFE_RELEASE_DATE}</span> · Web Browser Alpha · All Devices Supported
             </div>
           </div>
 
@@ -471,7 +471,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
             Specifications &amp; Rollout
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Playable today as an early-access web demo while full-production systems, map rework, and mobile optimizations remain underway.
+            Playable today as an early-access web demo on all devices while full-production systems and map rework remain underway.
           </p>
         </div>
 
@@ -529,16 +529,16 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Minimum System Requirements</span>
-            <span className="font-semibold text-zinc-300">TBD (Desktop Browser Recommended)</span>
+            <span className="font-semibold text-zinc-300">All Devices (PC, Mobile &amp; Tablet Browser)</span>
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Recommended System Requirements</span>
-            <span className="font-semibold text-zinc-300">TBD (PC / Laptop Browser)</span>
+            <span className="font-semibold text-zinc-300">All Devices (PC, Mobile &amp; Tablet Browser)</span>
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Full Production Roadmap</span>
             <span className="font-semibold text-zinc-300">
-              Complete Map Design Rework &amp; Mobile Performance Pass Planned
+              Complete Map Design Rework Planned
             </span>
           </div>
         </div>

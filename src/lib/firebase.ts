@@ -3,40 +3,17 @@ import { getAuth, type Auth } from 'firebase/auth';
 import {
   getFirestore,
   initializeFirestore,
+  doc,
+  getDocFromServer,
   type Firestore,
 } from 'firebase/firestore';
-
-export interface FirebaseClientConfig {
-  apiKey: string;
-  authDomain: string;
-  projectId: string;
-  storageBucket?: string;
-  messagingSenderId?: string;
-  appId: string;
-  firestoreDatabaseId?: string;
-}
-
-function cleanEnvValue(value: unknown): string {
-  if (typeof value !== 'string') return '';
-  return value.trim().replace(/^["']|["']$/g, '').trim();
-}
-
-const rawDbId = cleanEnvValue(import.meta.env.VITE_FIREBASE_DATABASE_ID);
-const normalizedDbId =
-  rawDbId && rawDbId !== '(default)' && rawDbId !== 'default' ? rawDbId : undefined;
-
-const envConfig: FirebaseClientConfig = {
-  apiKey: cleanEnvValue(import.meta.env.VITE_FIREBASE_API_KEY),
-  authDomain: cleanEnvValue(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN),
-  projectId: cleanEnvValue(import.meta.env.VITE_FIREBASE_PROJECT_ID),
-  storageBucket: cleanEnvValue(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET),
-  messagingSenderId: cleanEnvValue(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID),
-  appId: cleanEnvValue(import.meta.env.VITE_FIREBASE_APP_ID),
-  firestoreDatabaseId: normalizedDbId,
-};
+import firebaseConfig from '../../firebase-applet-config.json';
 
 export const isFirebaseConfigured: boolean = Boolean(
-  envConfig.apiKey && envConfig.authDomain && envConfig.projectId && envConfig.appId
+  firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId &&
+    firebaseConfig.appId
 );
 
 let app: FirebaseApp | null = null;
@@ -45,20 +22,21 @@ let db: Firestore | null = null;
 
 if (isFirebaseConfigured) {
   const alreadyInitialized = getApps().length > 0;
-  app = alreadyInitialized ? getApps()[0] : initializeApp(envConfig);
+  app = alreadyInitialized ? getApps()[0] : initializeApp(firebaseConfig);
   auth = getAuth(app);
 
-  // Use auto-detected long polling so Cloud Firestore connects reliably
-  // inside embedded preview iframes and restrictive networks.
+  // Explicitly pass firestoreDatabaseId from firebase-applet-config.json
+  // and enable auto-detected long polling for reliable iframe connections.
+  const databaseId = firebaseConfig.firestoreDatabaseId || undefined;
   if (alreadyInitialized) {
-    db = normalizedDbId ? getFirestore(app, normalizedDbId) : getFirestore(app);
+    db = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
   } else {
     try {
-      db = normalizedDbId
-        ? initializeFirestore(app, { experimentalAutoDetectLongPolling: true }, normalizedDbId)
+      db = databaseId
+        ? initializeFirestore(app, { experimentalAutoDetectLongPolling: true }, databaseId)
         : initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
     } catch {
-      db = normalizedDbId ? getFirestore(app, normalizedDbId) : getFirestore(app);
+      db = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
     }
   }
 }
@@ -116,4 +94,15 @@ export function handleFirestoreError(
   };
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
+}
+
+export async function testConnection(): Promise<void> {
+  if (!db) return;
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+    }
+  }
 }

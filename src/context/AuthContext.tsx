@@ -9,7 +9,7 @@ import {
   signOut as firebaseSignOut,
   updateProfile,
 } from 'firebase/auth';
-import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import {
   auth,
   db,
@@ -87,16 +87,12 @@ async function syncUserProfile(firebaseUser: User, explicitName?: string): Promi
         updatedAt: serverTimestamp(),
       });
     } else {
-      await setDoc(
-        userRef,
-        {
-          displayName: baseProfile.displayName,
-          email: baseProfile.email,
-          photoURL: baseProfile.photoURL,
-          updatedAt: serverTimestamp(),
-        },
-        { merge: true }
-      );
+      await updateDoc(userRef, {
+        displayName: baseProfile.displayName,
+        email: baseProfile.email,
+        photoURL: baseProfile.photoURL,
+        updatedAt: serverTimestamp(),
+      });
     }
     return baseProfile;
   } catch (error) {

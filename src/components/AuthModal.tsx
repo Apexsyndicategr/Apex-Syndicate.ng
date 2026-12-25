@@ -141,7 +141,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -158,7 +158,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-md max-h-[calc(100vh-2.5rem)] overflow-y-auto rounded-2xl bg-[#0e0e12] border border-white/[0.12] shadow-[0_24px_80px_rgba(0,0,0,0.75)] my-auto"
+            className="relative z-10 w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl bg-[#0e0e12] border border-white/[0.12] shadow-[0_24px_80px_rgba(0,0,0,0.75)] my-auto [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.16)_transparent]"
           >
             {/* Top accent bar */}
             <div className="sticky top-0 z-20 h-[2px] w-full bg-gradient-to-r from-transparent via-[#FF5500] to-transparent" />
@@ -172,7 +172,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               }}
             />
 
-            <div className="relative p-5 sm:p-6 space-y-4">
+            <div className="relative p-5 space-y-3.5">
               {/* Close button */}
               <button
                 type="button"

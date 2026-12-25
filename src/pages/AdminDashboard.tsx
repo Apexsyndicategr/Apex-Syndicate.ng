@@ -334,13 +334,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   // New Picture Form State
   const [newPicTitle, setNewPicTitle] = useState('');
   const [newPicCaption, setNewPicCaption] = useState('');
-  const [newPicCategory, setNewPicCategory] = useState<'Strngr' | 'Naija Life' | 'Apex Editor' | 'Syndicate Studio' | 'General'>('Apex Editor');
+  const [newPicCategory, setNewPicCategory] = useState<'Apex AI Helper' | 'Strngr' | 'Naija Life' | 'Apex Editor' | 'Syndicate Studio' | 'General'>('Apex Editor');
   const [newPicUrl, setNewPicUrl] = useState('');
   const [isUploadingPic, setIsUploadingPic] = useState(false);
 
   // New Dev Update Post Form State
   const [newUpdateTitle, setNewUpdateTitle] = useState('');
-  const [newUpdateCategory, setNewUpdateCategory] = useState<'Strngr' | 'Naija Life' | 'Apex Editor' | 'Syndicate Studio' | 'General'>('Apex Editor');
+  const [newUpdateCategory, setNewUpdateCategory] = useState<'Apex AI Helper' | 'Strngr' | 'Naija Life' | 'Apex Editor' | 'Syndicate Studio' | 'General'>('Apex Editor');
   const [newUpdateStatusTag, setNewUpdateStatusTag] = useState('ENGINE FEATURE ACTIVE');
   const [newUpdateDesc, setNewUpdateDesc] = useState('');
   const [newUpdateAttachedPics, setNewUpdateAttachedPics] = useState<string[]>([]);
@@ -3206,7 +3206,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                     <div className="text-xs font-mono text-gray-400 text-left sm:text-right space-y-0.5">
                       <div>Founder: <strong className="text-white font-bold">OKERE CHIEMEKA</strong></div>
-                      <div>Projects: <strong className="text-white font-bold">Strngr, Naija Life & Apex Editor</strong></div>
+                      <div>Projects: <strong className="text-white font-bold">Apex AI Helper, Strngr, Naija Life & Apex Editor</strong></div>
                     </div>
                   </div>
 
@@ -3429,6 +3429,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               onChange={(e) => setNewPicCategory(e.target.value as any)}
                               className="w-full px-3 py-2 rounded-xl bg-black/80 border border-white/20 text-white text-xs mt-1 focus:outline-none focus:border-[#FF6321]"
                             >
+                              <option value="Apex AI Helper">Apex AI Helper</option>
                               <option value="Strngr">Strngr</option>
                               <option value="Naija Life">Naija Life</option>
                               <option value="Apex Editor">Apex Editor</option>
@@ -3596,7 +3597,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </div>
                           <div className="flex items-center justify-between text-[11px] text-gray-400">
                             <span>Projects:</span>
-                            <span className="text-white font-bold">Strngr, Naija Life & Apex Editor</span>
+                            <span className="text-white font-bold">Apex AI Helper, Strngr, Naija Life & Apex Editor</span>
                           </div>
                         </div>
                       </div>

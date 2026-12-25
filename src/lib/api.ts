@@ -89,6 +89,9 @@ export async function fetchPublicSettings(): Promise<Partial<OwnerSettings>> {
     devUpdatePictures: data.settings.devUpdatePictures || [],
     devUpdates: data.settings.devUpdates || [],
     apexEditorDemoUrl: data.settings.apexEditorDemoUrl || '',
+    naijaLifeGameUrl: data.settings.naijaLifeGameUrl || 'https://naijalife-rpg.vercel.app',
+    strngrAppUrl: data.settings.strngrAppUrl || 'https://strngr-as.vercel.app/',
+    apexAiHelperUrl: data.settings.apexAiHelperUrl || 'https://apex-ai-helper.vercel.app/',
     gangsterRevolutionLaunchDate: data.settings.gangsterRevolutionLaunchDate || 'TBD',
     gangsterRevolutionStatus: data.settings.gangsterRevolutionStatus || 'PRE-ALPHA BUILD • IN DEVELOPMENT',
     gangsterSpecs: data.settings.gangsterSpecs || {

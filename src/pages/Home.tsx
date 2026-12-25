@@ -13,6 +13,10 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import {
+  APEX_AI_HELPER_RELEASE_DATE,
+  APEX_AI_HELPER_TAGLINE,
+  APEX_AI_HELPER_URL,
+  ApexAiHelperLogoMark,
   NAIJA_LIFE_RELEASE_DATE,
   STRNGR_APP_URL,
   STRNGR_RELEASE_DATE,
@@ -58,7 +62,7 @@ export const Home: React.FC<HomeProps> = ({
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-              High-speed creative tools, developer utilities, and open-world games built by Apex Syndicate—from Strngr and Naija Life to Apex Editor.
+              High-speed creative tools, developer utilities, and open-world games built by Apex Syndicate—from Apex AI Helper and Strngr to Naija Life and Apex Editor.
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
@@ -230,14 +234,14 @@ export const Home: React.FC<HomeProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {products.slice(0, 3).map((prod) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {products.slice(0, 4).map((prod) => {
             const statusText =
               prod.id === 'apex-editor'
                 ? 'Dev Paused'
                 : prod.id === 'naija-life'
                 ? 'Early Access'
-                : prod.id === 'strngr'
+                : prod.id === 'strngr' || prod.id === 'apex-ai-helper'
                 ? 'Live Now'
                 : prod.releaseDate === 'TBD'
                 ? 'TBD'
@@ -246,7 +250,10 @@ export const Home: React.FC<HomeProps> = ({
                 : 'Available';
 
             const priceLabel =
-              prod.id === 'naija-life' || prod.id === 'strngr' || prod.pricingType === 'free'
+              prod.id === 'naija-life' ||
+              prod.id === 'strngr' ||
+              prod.id === 'apex-ai-helper' ||
+              prod.pricingType === 'free'
                 ? 'FREE'
                 : prod.id === 'apex-editor' && (prod.pricingType === 'tbd' || launchPricing?.isPaused)
                 ? 'TBD'
@@ -273,10 +280,18 @@ export const Home: React.FC<HomeProps> = ({
 
                   <div className="flex items-start gap-3">
                     {prod.id === 'strngr' && <StrngrLogoMark size="sm" className="mt-0.5" />}
+                    {prod.id === 'apex-ai-helper' && (
+                      <ApexAiHelperLogoMark size="sm" className="mt-0.5" />
+                    )}
                     <div>
                       <h3 className="text-xl font-bold text-white tracking-tight">
                         {prod.id === 'naija-life' ? getNaijaLifeDisplayName() : prod.name}
                       </h3>
+                      {prod.id === 'apex-ai-helper' && (
+                        <div className="text-xs font-mono text-zinc-500 mt-1">
+                          {APEX_AI_HELPER_TAGLINE} · Released {APEX_AI_HELPER_RELEASE_DATE}
+                        </div>
+                      )}
                       {prod.id === 'naija-life' && (
                         <div className="text-xs font-mono text-zinc-500 mt-1">
                           Release: {NAIJA_LIFE_RELEASE_DATE} · Becomes Xavora
@@ -349,6 +364,27 @@ export const Home: React.FC<HomeProps> = ({
                       </>
                     )}
 
+                    {prod.id === 'apex-ai-helper' && (
+                      <>
+                        <a
+                          href={prod.externalUrl || APEX_AI_HELPER_URL}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-3.5 py-2 rounded-lg bg-[#FF5500] hover:bg-[#FF6E26] text-black font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                        >
+                          <span>Launch</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => navigate('apex-ai-helper')}
+                          className="px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium border border-white/[0.08] transition-colors cursor-pointer"
+                        >
+                          App Hub
+                        </button>
+                      </>
+                    )}
+
                     {prod.id === 'strngr' && (
                       <>
                         <a
@@ -373,6 +409,7 @@ export const Home: React.FC<HomeProps> = ({
                     {prod.id !== 'naija-life' &&
                       prod.id !== 'apex-editor' &&
                       prod.id !== 'strngr' &&
+                      prod.id !== 'apex-ai-helper' &&
                       (prod.fileUrl ? (
                         <button
                           type="button"

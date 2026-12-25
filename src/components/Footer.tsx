@@ -39,6 +39,15 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               <li>
                 <button
                   type="button"
+                  onClick={() => navigate('apex-ai-helper')}
+                  className="hover:text-[#FF5500] transition-colors cursor-pointer"
+                >
+                  Apex AI Helper
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => navigate('apex-editor')}
                   className="hover:text-[#FF5500] transition-colors cursor-pointer"
                 >

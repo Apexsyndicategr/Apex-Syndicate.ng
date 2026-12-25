@@ -10,6 +10,7 @@ import { ApexEditor } from './pages/ApexEditor';
 import { ApexEditorDemo } from './pages/ApexEditorDemo';
 import { NaijaLife } from './pages/NaijaLife';
 import { Strngr } from './pages/Strngr';
+import { ApexAiHelper } from './pages/ApexAiHelper';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
 import { CustomerNotifications } from './components/CustomerNotifications';
@@ -181,6 +182,7 @@ export default function App() {
   const apexEditorProduct = products.find((p) => p.id === 'apex-editor') || products[0] || null;
   const naijaLifeProduct = products.find((p) => p.id === 'naija-life') || null;
   const strngrProduct = products.find((p) => p.id === 'strngr') || null;
+  const apexAiHelperProduct = products.find((p) => p.id === 'apex-ai-helper') || null;
 
   // Selected Custom Tab Content
   const selectedCustomTabId = activeTab.startsWith('custom-')
@@ -289,6 +291,14 @@ export default function App() {
             {activeTab === 'strngr' && (
               <Strngr
                 product={strngrProduct}
+                settings={ownerSettings || undefined}
+                setActiveTab={setActiveTab}
+              />
+            )}
+
+            {activeTab === 'apex-ai-helper' && (
+              <ApexAiHelper
+                product={apexAiHelperProduct}
                 settings={ownerSettings || undefined}
                 setActiveTab={setActiveTab}
               />

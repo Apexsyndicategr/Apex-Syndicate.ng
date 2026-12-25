@@ -28,6 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const primaryNavItems: NavItem[] = [
     { id: 'home', label: 'Home' },
     { id: 'products', label: 'Products' },
+    { id: 'apex-ai-helper', label: 'Apex AI Helper' },
     { id: 'strngr', label: 'Strngr' },
     { id: 'naija-life', label: 'Naija Life' },
     { id: 'apex-editor', label: 'Apex Editor' },

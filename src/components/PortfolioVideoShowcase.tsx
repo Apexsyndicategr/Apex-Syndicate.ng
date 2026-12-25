@@ -17,6 +17,11 @@ import { exportPortfolioVideo } from '../lib/videoExporter';
 import { DevUpdatePicture } from '../types';
 import { NaijaLifeWarningModal } from './NaijaLifeWarningModal';
 import {
+  APEX_AI_HELPER_LOGO_URL,
+  APEX_AI_HELPER_RELEASE_DATE,
+  APEX_AI_HELPER_TAGLINE,
+  APEX_AI_HELPER_URL,
+  ApexAiHelperLogoMark,
   NAIJA_LIFE_RELEASE_DATE,
   STRNGR_APP_URL,
   STRNGR_LOGO_URL,
@@ -61,6 +66,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
   const [showNaijaLifeWarning, setShowNaijaLifeWarning] = useState<boolean>(false);
   const [naijaLifeGameUrl, setNaijaLifeGameUrl] = useState<string>('https://naijalife-rpg.vercel.app');
   const [strngrAppUrl, setStrngrAppUrl] = useState<string>(STRNGR_APP_URL);
+  const [apexAiHelperUrl, setApexAiHelperUrl] = useState<string>(APEX_AI_HELPER_URL);
 
   const [isExportingVideo, setIsExportingVideo] = useState(false);
   const [exportProgress, setExportProgress] = useState(0);
@@ -75,9 +81,30 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
 
   const updatesList: DevUpdateItem[] = [
     {
-      id: 'update-1-strngr',
+      id: 'update-1-apex-ai-helper',
       type: 'announcement',
       tag: 'Update 01',
+      badge: 'New Web App · Out Now',
+      title: 'Apex AI Helper',
+      subtitle:
+        `${APEX_AI_HELPER_TAGLINE}. Released ${APEX_AI_HELPER_RELEASE_DATE} by Apex Syndicate—get instant answers, writing help, coding support, and brainstorming directly in your browser on PC or mobile.`,
+      date: `Released ${APEX_AI_HELPER_RELEASE_DATE} · Free`,
+      picUrl: APEX_AI_HELPER_LOGO_URL,
+      highlights: [
+        APEX_AI_HELPER_TAGLINE,
+        `Released ${APEX_AI_HELPER_RELEASE_DATE}`,
+        'PC & Mobile Web Ready',
+        'apex-ai-helper.vercel.app',
+      ],
+      primaryActionLabel: 'Launch Apex AI Helper',
+      primaryActionTarget: 'apex-ai-helper-external',
+      secondaryActionLabel: 'Open Apex AI Helper Tab',
+      secondaryActionTarget: 'apex-ai-helper',
+    },
+    {
+      id: 'update-1-strngr',
+      type: 'announcement',
+      tag: 'Update 02',
       badge: 'New Web App · Out Now',
       title: 'Strngr: Anonymous Random Chat',
       subtitle:
@@ -98,7 +125,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
     {
       id: 'update-1-naija-life',
       type: 'game-reveal',
-      tag: 'Update 02',
+      tag: 'Update 03',
       badge: 'Early Access Demo Out Now · Free',
       title: `${naijaTitle}: Early Access Demo`,
       subtitle:
@@ -119,7 +146,7 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
     {
       id: 'update-2-apex-editor-demo',
       type: 'announcement',
-      tag: 'Update 03',
+      tag: 'Update 04',
       badge: 'Demo Live · Access TBD',
       title: 'Apex Editor Web Demo',
       subtitle:
@@ -140,18 +167,18 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
     {
       id: 'update-4-development-paused',
       type: 'status-pause',
-      tag: 'Update 04',
+      tag: 'Update 05',
       badge: 'Studio Notice · Dev Paused',
       title: 'Apex Editor Development Paused',
       subtitle:
-        'Active production on Apex Editor is currently paused with full release and access pricing TBD. However, the interactive Apex Editor Web Demo is still usable online, and both Strngr and Naija Life are live to explore.',
+        'Active production on Apex Editor is currently paused with full release and access pricing TBD. However, the interactive Apex Editor Web Demo is still usable online, and Apex AI Helper, Strngr, and Naija Life are live to explore.',
       date: 'Dev Paused · Demo Still Usable',
       picUrl: apexEditorImg,
       highlights: [
         'Apex Editor Paused',
         'Full Access: TBD',
         'Web Demo Still Usable',
-        'Strngr & Naija Life Live',
+        'Apex AI Helper & Strngr Live',
       ],
       primaryActionLabel: 'Try Apex Editor Demo',
       primaryActionTarget: 'apex-editor-demo',
@@ -236,6 +263,10 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
 
       if (settings.strngrAppUrl) {
         setStrngrAppUrl(settings.strngrAppUrl);
+      }
+
+      if (settings.apexAiHelperUrl) {
+        setApexAiHelperUrl(settings.apexAiHelperUrl);
       }
 
       if (settings.devUpdatePictures && settings.devUpdatePictures.length > 0) {
@@ -396,6 +427,12 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
   const handlePrimaryAction = () => {
     if (activeUpdate.primaryActionTarget === 'naija-life-warning') {
       setShowNaijaLifeWarning(true);
+    } else if (activeUpdate.primaryActionTarget === 'apex-ai-helper-external') {
+      const link = document.createElement('a');
+      link.href = apexAiHelperUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.click();
     } else if (activeUpdate.primaryActionTarget === 'strngr-external') {
       const link = document.createElement('a');
       link.href = strngrAppUrl;
@@ -510,6 +547,20 @@ export const PortfolioVideoShowcase: React.FC<PortfolioVideoShowcaseProps> = ({ 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
                 {activeUpdate.subtitle}
               </p>
+
+              {activeUpdate.id === 'update-1-apex-ai-helper' && (
+                <div className="inline-flex items-center gap-3 p-2.5 pr-4 rounded-xl bg-black/65 border border-white/15">
+                  <ApexAiHelperLogoMark size="sm" variant="full" />
+                  <div className="text-left">
+                    <div className="text-[11px] font-mono text-[#FF5500] font-semibold">
+                      Released {APEX_AI_HELPER_RELEASE_DATE} · Free Web App
+                    </div>
+                    <div className="text-xs text-zinc-200 font-medium">
+                      {APEX_AI_HELPER_TAGLINE} · <span className="text-white font-semibold">apex-ai-helper.vercel.app</span>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {activeUpdate.id === 'update-1-strngr' && (
                 <div className="inline-flex items-center gap-3 p-2.5 pr-4 rounded-xl bg-black/65 border border-white/15">

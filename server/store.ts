@@ -202,6 +202,16 @@ function getDefaultData(): StoreData {
       portfolioVideoUrl: '',
       devUpdates: [
         {
+          id: 'update-apex-ai-helper-live',
+          title: 'APEX AI HELPER IS OUT: INTELLIGENCE AT YOUR FINGERPRINTS',
+          category: 'Apex AI Helper',
+          date: '2026-12-25',
+          description:
+            'Released December 25, 2026! Apex Syndicate launched Apex AI Helper — Intelligence at Your Fingerprints. Get fast AI help for questions, writing, coding, and ideas directly in your browser at https://apex-ai-helper.vercel.app/.',
+          images: ['/assets/aistudio/Futuristic_APEX_AI_Assistant_Logo_54962e2d.png'],
+          statusTag: 'OUT NOW',
+        },
+        {
           id: 'update-strngr-live',
           title: 'STRNGR IS LIVE: ANONYMOUS RANDOM CHAT',
           category: 'Strngr',
@@ -247,6 +257,15 @@ function getDefaultData(): StoreData {
       ],
       devUpdatePictures: [
         {
+          id: 'pic-apex-ai-helper-live',
+          url: '/assets/aistudio/Futuristic_APEX_AI_Assistant_Logo_54962e2d.png',
+          title: 'APEX AI HELPER IS OUT NOW!',
+          caption:
+            'Intelligence at Your Fingerprints — released December 25, 2026 at apex-ai-helper.vercel.app.',
+          category: 'Apex AI Helper',
+          createdAt: 'Live Now',
+        },
+        {
           id: 'pic-strngr-live',
           url: '/assets/aistudio/Neon_Gradient_Chat_Bubbles_09bf86a8.png',
           title: 'STRNGR IS LIVE: ANONYMOUS RANDOM CHAT',
@@ -290,6 +309,7 @@ function getDefaultData(): StoreData {
       apexEditorDemoUrl: 'https://apex-editor-demo.vercel.app/',
       naijaLifeGameUrl: 'https://naijalife-rpg.vercel.app',
       strngrAppUrl: 'https://strngr-as.vercel.app/',
+      apexAiHelperUrl: 'https://apex-ai-helper.vercel.app/',
       gangsterRevolutionLaunchDate: 'TBD',
       gangsterRevolutionStatus: 'PRE-ALPHA BUILD • IN DEVELOPMENT',
       gangsterSpecs: {
@@ -308,6 +328,45 @@ function getDefaultData(): StoreData {
       },
     },
     products: [
+      {
+        id: 'apex-ai-helper',
+        slug: 'apex-ai-helper',
+        name: 'Apex AI Helper',
+        category: 'Tools',
+        description:
+          'Intelligence at Your Fingerprints — fast, browser-based AI assistant built by Apex Syndicate for instant answers, writing, coding, and everyday help.',
+        fullDescription:
+          'Released December 25, 2026 by Apex Syndicate, Apex AI Helper puts fast, intuitive AI assistance right at your fingerprints. Open the web app directly in your browser on PC or mobile to ask questions, draft content, debug ideas, and stay productive with zero clutter or downloads.',
+        version: 'v1.0.0 (Live)',
+        releaseDate: 'December 25, 2026',
+        isFeatured: true,
+        isPublished: true,
+        isComingSoon: false,
+        pricingType: 'free',
+        fixedPrice: 0,
+        iconName: 'Sparkles',
+        logoUrl: '/assets/aistudio/Futuristic_APEX_AI_Assistant_Logo_54962e2d.png',
+        fileUrl: '',
+        fileSize: 'Web App',
+        externalUrl: 'https://apex-ai-helper.vercel.app/',
+        systemRequirements: {
+          os: 'Any Modern Web Browser (PC & Mobile)',
+          processor: 'Any Device',
+          memory: 'Minimal',
+          storage: 'None (Browser-Based)',
+        },
+        features: [
+          'Intelligence at Your Fingerprints',
+          'Instant AI Answers, Brainstorming & Writing Help',
+          'Clean Dark-Mode Browser Interface',
+          'Zero Downloads or Heavy Installs Required',
+          'Smooth Experience on Desktop & Mobile',
+        ],
+        screenshots: ['/assets/aistudio/Futuristic_APEX_AI_Assistant_Logo_54962e2d.png'],
+        whatsNew: [
+          'Released December 25, 2026! Launch Apex AI Helper free at https://apex-ai-helper.vercel.app/.',
+        ],
+      },
       {
         id: 'strngr',
         slug: 'strngr',
@@ -496,17 +555,36 @@ class Store {
         if (!loadedSettings.strngrAppUrl || loadedSettings.strngrAppUrl.trim() === '') {
           loadedSettings.strngrAppUrl = 'https://strngr-as.vercel.app/';
         }
+        if (!loadedSettings.apexAiHelperUrl || loadedSettings.apexAiHelperUrl.trim() === '') {
+          loadedSettings.apexAiHelperUrl = 'https://apex-ai-helper.vercel.app/';
+        }
         if (
           loadedSettings.devUpdates &&
           !loadedSettings.devUpdates.some((u) => u.id === 'update-strngr-live')
         ) {
-          loadedSettings.devUpdates.unshift(defaultState.settings.devUpdates![0]);
+          const sUp = defaultState.settings.devUpdates!.find((u) => u.id === 'update-strngr-live');
+          if (sUp) loadedSettings.devUpdates.unshift(sUp);
+        }
+        if (
+          loadedSettings.devUpdates &&
+          !loadedSettings.devUpdates.some((u) => u.id === 'update-apex-ai-helper-live')
+        ) {
+          const aUp = defaultState.settings.devUpdates!.find((u) => u.id === 'update-apex-ai-helper-live');
+          if (aUp) loadedSettings.devUpdates.unshift(aUp);
         }
         if (
           loadedSettings.devUpdatePictures &&
           !loadedSettings.devUpdatePictures.some((p) => p.id === 'pic-strngr-live')
         ) {
-          loadedSettings.devUpdatePictures.unshift(defaultState.settings.devUpdatePictures![0]);
+          const sPic = defaultState.settings.devUpdatePictures!.find((p) => p.id === 'pic-strngr-live');
+          if (sPic) loadedSettings.devUpdatePictures.unshift(sPic);
+        }
+        if (
+          loadedSettings.devUpdatePictures &&
+          !loadedSettings.devUpdatePictures.some((p) => p.id === 'pic-apex-ai-helper-live')
+        ) {
+          const aPic = defaultState.settings.devUpdatePictures!.find((p) => p.id === 'pic-apex-ai-helper-live');
+          if (aPic) loadedSettings.devUpdatePictures.unshift(aPic);
         }
 
         // Initialize users with default owner if not present
@@ -593,6 +671,19 @@ class Store {
             loadedProducts[sIdx].externalUrl = strngrDefault.externalUrl || 'https://strngr-as.vercel.app/';
             loadedProducts[sIdx].pricingType = 'free';
             loadedProducts[sIdx].releaseDate = 'December 22, 2026';
+          }
+        }
+
+        const apexAiHelperDefault = defaultState.products.find((p) => p.id === 'apex-ai-helper');
+        if (apexAiHelperDefault && !loadedProducts.some((p) => p.id === 'apex-ai-helper')) {
+          loadedProducts.unshift(apexAiHelperDefault);
+        } else if (apexAiHelperDefault) {
+          const hIdx = loadedProducts.findIndex((p) => p.id === 'apex-ai-helper');
+          if (hIdx !== -1) {
+            loadedProducts[hIdx].logoUrl = apexAiHelperDefault.logoUrl;
+            loadedProducts[hIdx].externalUrl = apexAiHelperDefault.externalUrl || 'https://apex-ai-helper.vercel.app/';
+            loadedProducts[hIdx].pricingType = 'free';
+            loadedProducts[hIdx].releaseDate = 'December 25, 2026';
           }
         }
 

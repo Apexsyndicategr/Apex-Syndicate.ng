@@ -8,9 +8,14 @@ import {
   Play,
   Gamepad,
   MessageSquare,
+  Sparkles,
 } from 'lucide-react';
 import { NaijaLifeWarningModal } from '../components/NaijaLifeWarningModal';
 import {
+  APEX_AI_HELPER_RELEASE_DATE,
+  APEX_AI_HELPER_TAGLINE,
+  APEX_AI_HELPER_URL,
+  ApexAiHelperLogoMark,
   NAIJA_LIFE_RELEASE_DATE,
   STRNGR_RELEASE_DATE,
   StrngrLogoMark,
@@ -121,7 +126,12 @@ export const Products: React.FC<ProductsProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProducts.map((prod) => {
               let priceDisplay = 'FREE';
-              if (prod.id === 'naija-life' || prod.id === 'strngr' || prod.pricingType === 'free') {
+              if (
+                prod.id === 'naija-life' ||
+                prod.id === 'strngr' ||
+                prod.id === 'apex-ai-helper' ||
+                prod.pricingType === 'free'
+              ) {
                 priceDisplay = 'FREE';
               } else if (
                 prod.id === 'apex-editor' &&
@@ -141,7 +151,7 @@ export const Products: React.FC<ProductsProps> = ({
                   ? 'Dev Paused'
                   : prod.id === 'naija-life'
                   ? 'Early Access'
-                  : prod.id === 'strngr'
+                  : prod.id === 'strngr' || prod.id === 'apex-ai-helper'
                   ? 'Live Now'
                   : prod.releaseDate === 'TBD'
                   ? 'TBD'
@@ -166,6 +176,9 @@ export const Products: React.FC<ProductsProps> = ({
 
                     <div className="flex items-start gap-3">
                       {prod.id === 'strngr' && <StrngrLogoMark size="sm" className="mt-0.5" />}
+                      {prod.id === 'apex-ai-helper' && (
+                        <ApexAiHelperLogoMark size="sm" className="mt-0.5" />
+                      )}
                       <div>
                         <h3
                           onClick={() => setSelectedProductDetails(prod)}
@@ -175,7 +188,9 @@ export const Products: React.FC<ProductsProps> = ({
                         </h3>
                         <div className="text-xs text-zinc-500 mt-1 font-mono">
                           Release:{' '}
-                          {prod.id === 'naija-life'
+                          {prod.id === 'apex-ai-helper'
+                            ? APEX_AI_HELPER_RELEASE_DATE
+                            : prod.id === 'naija-life'
                             ? NAIJA_LIFE_RELEASE_DATE
                             : prod.id === 'strngr'
                             ? STRNGR_RELEASE_DATE
@@ -271,6 +286,20 @@ export const Products: React.FC<ProductsProps> = ({
                         </>
                       )}
 
+                      {prod.id === 'apex-ai-helper' && setActiveTab && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveTab('apex-ai-helper');
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium border border-white/[0.08] transition-colors flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-[#FF5500]" />
+                          <span>App Hub</span>
+                        </button>
+                      )}
+
                       {prod.id === 'strngr' && setActiveTab && (
                         <button
                           type="button"
@@ -287,6 +316,7 @@ export const Products: React.FC<ProductsProps> = ({
 
                       {prod.id !== 'naija-life' &&
                         prod.id !== 'strngr' &&
+                        prod.id !== 'apex-ai-helper' &&
                         !(prod.isComingSoon || !prod.fileUrl) && (
                           <button
                             type="button"
@@ -332,6 +362,23 @@ export const Products: React.FC<ProductsProps> = ({
                 {selectedProductDetails.fullDescription}
               </p>
             </div>
+
+            {selectedProductDetails.id === 'apex-ai-helper' && (
+              <div className="p-4 rounded-xl bg-[#09090b] border border-white/[0.08] flex items-center gap-4">
+                <ApexAiHelperLogoMark size="md" variant="full" />
+                <div className="space-y-0.5">
+                  <div className="text-xs font-mono text-[#FF5500] font-semibold">
+                    Released {APEX_AI_HELPER_RELEASE_DATE} · Free Web App
+                  </div>
+                  <div className="text-sm font-bold text-white">
+                    {APEX_AI_HELPER_TAGLINE}
+                  </div>
+                  <p className="text-xs text-zinc-400">
+                    Fast, browser-based AI assistant ready on PC and mobile at apex-ai-helper.vercel.app.
+                  </p>
+                </div>
+              </div>
+            )}
 
             {selectedProductDetails.id === 'strngr' && (
               <div className="p-4 rounded-xl bg-[#09090b] border border-white/[0.08] flex items-center gap-4">
@@ -444,6 +491,7 @@ export const Products: React.FC<ProductsProps> = ({
                 <div className="text-xl font-bold font-mono text-white">
                   {selectedProductDetails.id === 'naija-life' ||
                   selectedProductDetails.id === 'strngr' ||
+                  selectedProductDetails.id === 'apex-ai-helper' ||
                   selectedProductDetails.pricingType === 'free'
                     ? 'FREE'
                     : selectedProductDetails.id === 'apex-editor' &&
@@ -498,6 +546,33 @@ export const Products: React.FC<ProductsProps> = ({
                   </button>
                 )}
 
+                {selectedProductDetails.id === 'apex-ai-helper' && (
+                  <>
+                    <a
+                      href={selectedProductDetails.externalUrl || APEX_AI_HELPER_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-5 py-2.5 rounded-lg bg-[#FF5500] hover:bg-[#FF6E26] text-black font-semibold text-xs flex items-center gap-2 transition-colors"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 fill-black" />
+                      <span>Launch Apex AI Helper</span>
+                    </a>
+                    {setActiveTab && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedProductDetails(null);
+                          setActiveTab('apex-ai-helper');
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="px-5 py-2.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-white font-medium text-xs border border-white/[0.08] cursor-pointer transition-colors"
+                      >
+                        App Hub
+                      </button>
+                    )}
+                  </>
+                )}
+
                 {selectedProductDetails.id === 'strngr' && (
                   <>
                     <a
@@ -527,6 +602,7 @@ export const Products: React.FC<ProductsProps> = ({
 
                 {selectedProductDetails.id !== 'naija-life' &&
                   selectedProductDetails.id !== 'strngr' &&
+                  selectedProductDetails.id !== 'apex-ai-helper' &&
                   selectedProductDetails.fileUrl && (
                     <button
                       type="button"

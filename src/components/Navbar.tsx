@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ApexLogo } from './ApexLogo';
 import { CustomTab } from '../types';
 import { Menu, X, Bell, User } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 interface NavbarProps {
   activeTab: string;
@@ -20,6 +21,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   customTabs = [],
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, profile } = useAuth();
+  const accountLabel = user
+    ? (profile?.displayName || user.displayName || user.email?.split('@')[0] || 'Account').split(' ')[0]
+    : 'Account';
 
   const activeCustomTabs = customTabs.filter((t) => t.isActive);
 
@@ -121,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide whitespace-nowrap shrink-0 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] hover:border-[#FF5500]/45 text-zinc-100 transition-colors cursor-pointer"
               >
                 <User className="w-3.5 h-3.5 text-[#FF5500]" />
-                <span>Account</span>
+                <span>{accountLabel}</span>
               </button>
             )}
 
@@ -180,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#FF5500] hover:bg-[#FF5500]/10 border border-[#FF5500]/25 flex items-center gap-2 mt-2 transition-colors cursor-pointer"
             >
               <User className="w-4 h-4" />
-              <span>Sign In / Sign Up (Linked with Naija Life)</span>
+              <span>{user ? `${accountLabel} (Account)` : 'Sign In / Sign Up'}</span>
             </button>
           )}
         </div>

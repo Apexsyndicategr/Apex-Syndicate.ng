@@ -21,6 +21,7 @@ import { AnimatedBackground } from './components/AnimatedBackground';
 import { ApexEditorFullscreenLauncher } from './components/ApexEditorFullscreenLauncher';
 import { SiteIntro } from './components/SiteIntro';
 import { AuthModal, AuthMode } from './components/AuthModal';
+import { AuthProvider } from './context/AuthContext';
 import { motion, AnimatePresence } from 'motion/react';
 import { FileText } from 'lucide-react';
 
@@ -225,7 +226,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-[#FF5500] selection:text-white relative overflow-x-hidden">
+    <AuthProvider>
+      <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-[#FF5500] selection:text-white relative overflow-x-hidden">
       {/* Unskippable Animated Studio Intro */}
       {showIntro && <SiteIntro onComplete={handleIntroComplete} />}
 
@@ -390,6 +392,7 @@ export default function App() {
         onClose={() => setIsAdminModalOpen(false)}
         onLoginSuccess={handleAdminLoginSuccess}
       />
-    </div>
+      </div>
+    </AuthProvider>
   );
 }

@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openAuthModal }) =
                     onClick={() => openAuthModal('login')}
                     className="text-[#FF5500] hover:text-[#FF7A33] font-medium transition-colors cursor-pointer"
                   >
-                    Sign In / Linked Account
+                    Sign In / Account
                   </button>
                 </li>
               )}

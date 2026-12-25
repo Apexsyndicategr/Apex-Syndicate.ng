@@ -13,7 +13,6 @@ import {
   Terminal,
   Check,
   ExternalLink,
-  Link2,
 } from 'lucide-react';
 import {
   APEX_AI_HELPER_RELEASE_DATE,
@@ -25,7 +24,6 @@ import {
   STRNGR_APP_URL,
   STRNGR_RELEASE_DATE,
   StrngrLogoMark,
-  XavoraLogoMark,
   getNaijaLifeDisplayName,
 } from '../lib/brand';
 
@@ -145,33 +143,23 @@ export const Home: React.FC<HomeProps> = ({
         <PortfolioVideoShowcase setActiveTab={setActiveTab} />
       </Reveal>
 
-      {/* Linked Account Callout: Apex Syndicate × Naija Life (Xavora) */}
+      {/* Apex Syndicate Account Callout */}
       <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl bg-gradient-to-r from-[#111114] via-[#151211] to-[#111114] border border-[#FF5500]/25 hover:border-[#FF5500]/45 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 transition-all duration-300">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-            <div className="flex items-center gap-2.5 shrink-0">
-              <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#FF5500]/35 bg-black">
-                <img src={APEX_LOGO_URL} alt="Apex Syndicate" className="w-full h-full object-cover" />
-              </div>
-              <motion.div
-                animate={{ scale: [1, 1.12, 1] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-                className="w-7 h-7 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/40 flex items-center justify-center text-[#FF5500]"
-              >
-                <Link2 className="w-3.5 h-3.5" />
-              </motion.div>
-              <XavoraLogoMark size="sm" className="w-11 h-11 rounded-xl" />
+            <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#FF5500]/35 bg-black shrink-0 shadow-[0_0_24px_rgba(255,85,0,0.18)]">
+              <img src={APEX_LOGO_URL} alt="Apex Syndicate" className="w-full h-full object-cover" />
             </div>
 
             <div className="space-y-1">
               <div className="text-xs font-mono text-[#FF5500] font-semibold">
-                Linked Account · Shared Database
+                Apex Syndicate Account
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                Same Account as Naija Life (Xavora)
+                Sign In or Create Your Account
               </h3>
               <p className="text-sm text-zinc-400 max-w-xl leading-relaxed">
-                Apex Syndicate and Naija Life (Xavora) share one linked account database—if you have an account there, you already have an account here.
+                Manage your Apex Syndicate profile, downloads, and studio access in one place.
               </p>
             </div>
           </div>

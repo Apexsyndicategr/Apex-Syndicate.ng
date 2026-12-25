@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Product, LaunchPricingInfo } from '../types';
+import { Reveal } from '../components/Reveal';
 import {
   Search,
   Download,
@@ -56,7 +58,7 @@ export const Products: React.FC<ProductsProps> = ({
   return (
     <div className="space-y-12 pb-24">
       {/* Header */}
-      <section className="pt-12 pb-8 border-b border-white/[0.08]">
+      <Reveal y={14} className="pt-12 pb-8 border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <div className="text-xs font-mono text-[#FF5500] font-medium">
             Apex Syndicate · Catalogue
@@ -68,7 +70,7 @@ export const Products: React.FC<ProductsProps> = ({
             Commercial creative applications, developer utilities, and studio games.
           </p>
         </div>
-      </section>
+      </Reveal>
 
       {/* Filter & Search Bar */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -160,9 +162,13 @@ export const Products: React.FC<ProductsProps> = ({
                   : 'Available';
 
               return (
-                <div
+                <motion.div
                   key={prod.id}
-                  className="rounded-2xl bg-[#111114] border border-white/[0.08] hover:border-[#FF5500]/45 p-6 flex flex-col justify-between transition-colors"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="rounded-2xl bg-[#111114] border border-white/[0.08] hover:border-[#FF5500]/45 hover:shadow-[0_12px_36px_rgba(255,85,0,0.08)] p-6 flex flex-col justify-between transition-colors"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2 text-xs font-mono text-zinc-400">
@@ -329,7 +335,7 @@ export const Products: React.FC<ProductsProps> = ({
                         )}
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -408,7 +414,7 @@ export const Products: React.FC<ProductsProps> = ({
                     Evolves into Xavora on Launch Day
                   </div>
                   <p className="text-xs text-zinc-400">
-                    Called Naija Life during Early Access; the game rebrands to Xavora with a redesigned map on {NAIJA_LIFE_RELEASE_DATE}.
+                    The playable link here is a demo preview. The map rework is done and the full game is ready internally (Apex Syndicate only)—releasing publicly as Xavora on {NAIJA_LIFE_RELEASE_DATE}.
                   </p>
                 </div>
               </div>

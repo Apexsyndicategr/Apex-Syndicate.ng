@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { ApexLogo } from './ApexLogo';
 import { CustomTab } from '../types';
-import { Menu, X, Bell } from 'lucide-react';
+import { Menu, X, Bell, User } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   openAdminModal?: () => void;
+  openAuthModal?: (mode?: 'login' | 'signup') => void;
   isAdminLoggedIn?: boolean;
   customTabs?: CustomTab[];
 }
@@ -14,6 +16,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
+  openAuthModal,
   customTabs = [],
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -57,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-50 bg-[#09090b]/90 backdrop-blur-md border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-6 h-16">
+        <div className="flex items-center justify-between gap-4 h-16">
           {/* Zone 1: Clean Single-Line Brand Wordmark */}
           <button
             type="button"
@@ -68,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Zone 2: Clean Single-Line Text Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-5">
+          <nav className="hidden xl:flex items-center gap-4">
             {desktopLinks.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -84,15 +87,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-[#FF5500] rounded-full" />
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-[#FF5500] rounded-full"
+                    />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Zone 3: Primary Action & Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Account, Notifications, Primary Action & Mobile Toggle */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => handleNavClick('notifications')}
@@ -106,6 +113,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Bell className="w-4 h-4" />
             </button>
+
+            {openAuthModal && (
+              <button
+                type="button"
+                onClick={() => openAuthModal('login')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide whitespace-nowrap shrink-0 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] hover:border-[#FF5500]/45 text-zinc-100 transition-colors cursor-pointer"
+              >
+                <User className="w-3.5 h-3.5 text-[#FF5500]" />
+                <span>Account</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -133,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#0e0e11] border-b border-white/[0.08] px-4 py-3 space-y-1 animate-fadeIn max-h-[80vh] overflow-y-auto">
+        <div className="xl:hidden bg-[#0e0e11] border-b border-white/[0.08] px-4 py-3 space-y-1 max-h-[80vh] overflow-y-auto">
           {allMobileItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -151,6 +169,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             );
           })}
+
+          {openAuthModal && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openAuthModal('login');
+              }}
+              className="w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#FF5500] hover:bg-[#FF5500]/10 border border-[#FF5500]/25 flex items-center gap-2 mt-2 transition-colors cursor-pointer"
+            >
+              <User className="w-4 h-4" />
+              <span>Sign In / Sign Up (Linked with Naija Life)</span>
+            </button>
+          )}
         </div>
       )}
     </header>

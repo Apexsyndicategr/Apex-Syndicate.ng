@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Product, LaunchPricingInfo } from '../types';
 import { CountdownTimer } from '../components/CountdownTimer';
 import { PortfolioVideoShowcase } from '../components/PortfolioVideoShowcase';
 import { NaijaLifeWarningModal } from '../components/NaijaLifeWarningModal';
+import { Reveal } from '../components/Reveal';
 import {
   ArrowRight,
   Download,
@@ -11,22 +13,26 @@ import {
   Terminal,
   Check,
   ExternalLink,
+  Link2,
 } from 'lucide-react';
 import {
   APEX_AI_HELPER_RELEASE_DATE,
   APEX_AI_HELPER_TAGLINE,
   APEX_AI_HELPER_URL,
+  APEX_LOGO_URL,
   ApexAiHelperLogoMark,
   NAIJA_LIFE_RELEASE_DATE,
   STRNGR_APP_URL,
   STRNGR_RELEASE_DATE,
   StrngrLogoMark,
+  XavoraLogoMark,
   getNaijaLifeDisplayName,
 } from '../lib/brand';
 
 interface HomeProps {
   setActiveTab: (tab: string) => void;
   openDownloadModal: (product: Product) => void;
+  openAuthModal?: (mode?: 'login' | 'signup') => void;
   launchPricing: LaunchPricingInfo | null;
   products: Product[];
 }
@@ -34,6 +40,7 @@ interface HomeProps {
 export const Home: React.FC<HomeProps> = ({
   setActiveTab,
   openDownloadModal,
+  openAuthModal,
   launchPricing,
   products,
 }) => {
@@ -50,11 +57,17 @@ export const Home: React.FC<HomeProps> = ({
       {/* Hero Section */}
       <section className="pt-14 md:pt-20 pb-8 border-b border-white/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="max-w-3xl space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl space-y-6"
+          >
             <div className="text-xs font-mono text-zinc-400 flex items-center gap-2">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#FF5500] animate-pulse" />
               <span className="text-[#FF5500] font-semibold">Apex Syndicate</span>
               <span aria-hidden="true">·</span>
-              <span>Software & Game Studio</span>
+              <span>Software &amp; Game Studio</span>
             </div>
 
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.05] text-balance">
@@ -91,7 +104,7 @@ export const Home: React.FC<HomeProps> = ({
                 </span>
               </button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Studio Metrics Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-white/[0.08] pt-8 gap-6 lg:gap-0 lg:divide-x lg:divide-white/[0.08]">
@@ -128,12 +141,64 @@ export const Home: React.FC<HomeProps> = ({
       </section>
 
       {/* Studio Updates & Media Showcase */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <PortfolioVideoShowcase setActiveTab={setActiveTab} />
-      </section>
+      </Reveal>
+
+      {/* Linked Account Callout: Apex Syndicate × Naija Life (Xavora) */}
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-gradient-to-r from-[#111114] via-[#151211] to-[#111114] border border-[#FF5500]/25 hover:border-[#FF5500]/45 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 transition-all duration-300">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#FF5500]/35 bg-black">
+                <img src={APEX_LOGO_URL} alt="Apex Syndicate" className="w-full h-full object-cover" />
+              </div>
+              <motion.div
+                animate={{ scale: [1, 1.12, 1] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+                className="w-7 h-7 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/40 flex items-center justify-center text-[#FF5500]"
+              >
+                <Link2 className="w-3.5 h-3.5" />
+              </motion.div>
+              <XavoraLogoMark size="sm" className="w-11 h-11 rounded-xl" />
+            </div>
+
+            <div className="space-y-1">
+              <div className="text-xs font-mono text-[#FF5500] font-semibold">
+                Linked Account · Shared Database
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                Same Account as Naija Life (Xavora)
+              </h3>
+              <p className="text-sm text-zinc-400 max-w-xl leading-relaxed">
+                Apex Syndicate and Naija Life (Xavora) share one linked account database—if you have an account there, you already have an account here.
+              </p>
+            </div>
+          </div>
+
+          {openAuthModal && (
+            <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => openAuthModal('login')}
+                className="flex-1 sm:flex-none px-5 py-2.5 rounded-lg bg-[#FF5500] hover:bg-[#FF6E26] text-black font-semibold text-xs transition-colors cursor-pointer"
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => openAuthModal('signup')}
+                className="flex-1 sm:flex-none px-5 py-2.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-white font-medium text-xs transition-colors cursor-pointer"
+              >
+                Create Account
+              </button>
+            </div>
+          )}
+        </div>
+      </Reveal>
 
       {/* Flagship Product Spotlight: Apex Editor */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl bg-[#111114] border border-white/[0.08] p-7 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
@@ -210,7 +275,7 @@ export const Home: React.FC<HomeProps> = ({
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Products Catalogue Preview */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -264,9 +329,11 @@ export const Home: React.FC<HomeProps> = ({
                 : `₦${(prod.fixedPrice || 0).toLocaleString()}`;
 
             return (
-              <div
+              <motion.div
                 key={prod.id}
-                className="rounded-2xl bg-[#111114] border border-white/[0.08] hover:border-[#FF5500]/40 p-6 flex flex-col justify-between transition-colors"
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-2xl bg-[#111114] border border-white/[0.08] hover:border-[#FF5500]/45 hover:shadow-[0_12px_36px_rgba(255,85,0,0.08)] p-6 flex flex-col justify-between transition-colors"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2 text-xs font-mono text-zinc-400">
@@ -430,7 +497,7 @@ export const Home: React.FC<HomeProps> = ({
                       ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

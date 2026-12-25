@@ -188,7 +188,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
             </div>
 
             <div className="text-xs font-mono text-zinc-500">
-              Full Release: <span className="text-zinc-300">{NAIJA_LIFE_RELEASE_DATE}</span> · Web Browser Alpha · All Devices Supported
+              Demo Build Live Here · <span className="text-zinc-300">Full Game Ready (Apex Syndicate Only)</span> · Public Release <span className="text-[#FF5500]">{NAIJA_LIFE_RELEASE_DATE}</span>
             </div>
           </div>
 
@@ -265,7 +265,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
                 Naija Life Becomes <span className="text-zinc-300">Xavora</span> on {NAIJA_LIFE_RELEASE_DATE}
               </h2>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                During Early Access, the title continues under the name <strong className="text-white">Naija Life</strong>. On launch day—<strong className="text-white">{NAIJA_LIFE_RELEASE_DATE}</strong>—the full release debuts with a redesigned map and officially transitions to its new identity: <strong className="text-white">Xavora</strong>.
+                The <strong className="text-white">map rework is done</strong> and the <strong className="text-white">full game is already ready</strong>—held exclusively by Apex Syndicate until launch day. The build playable here is just a demo preview. On <strong className="text-white">{NAIJA_LIFE_RELEASE_DATE}</strong>, the full game releases to the public and officially becomes <strong className="text-white">Xavora</strong>.
               </p>
             </div>
           </div>
@@ -371,8 +371,8 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
                 International Japa Flight Departure Gates &amp; Interstate Highways
               </h4>
             </div>
-            <span className="text-xs font-mono text-zinc-300 shrink-0">
-              Map Rework Planned for Full Release
+            <span className="text-xs font-mono text-[#FF5500] font-semibold shrink-0">
+              Map Rework Complete
             </span>
           </div>
         </div>
@@ -471,7 +471,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
             Specifications &amp; Rollout
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Playable today as an early-access web demo on all devices while full-production systems and map rework remain underway.
+            The playable link on this site is a demo preview. The full game and map rework are complete—held privately by Apex Syndicate until public release on {NAIJA_LIFE_RELEASE_DATE}.
           </p>
         </div>
 
@@ -524,7 +524,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-zinc-400">Current Build Status</span>
             <span className="font-semibold text-white">
-              Early Access Web Demo Out Now (Full Release {NAIJA_LIFE_RELEASE_DATE})
+              Site Link = Demo Only · Full Game Ready (Apex Syndicate Only)
             </span>
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
@@ -536,9 +536,9 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
             <span className="font-semibold text-zinc-300">All Devices (PC, Mobile &amp; Tablet Browser)</span>
           </div>
           <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span className="text-zinc-400">Full Production Roadmap</span>
-            <span className="font-semibold text-zinc-300">
-              Complete Map Design Rework Planned
+            <span className="text-zinc-400">Map Rework</span>
+            <span className="font-semibold text-[#FF5500]">
+              Completed — Ready for Public Launch on {NAIJA_LIFE_RELEASE_DATE}
             </span>
           </div>
         </div>
@@ -557,7 +557,7 @@ export const NaijaLife: React.FC<NaijaLifeProps> = ({
               Try {gameTitle} Early Access
             </h3>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Targeted for PC, Mobile, and played directly on the web with a TBD graphics engine. Full release launches {NAIJA_LIFE_RELEASE_DATE} as Xavora.
+              The playable build here is a demo preview on all devices. The full game with the completed map rework is already finished internally and releases publicly on {NAIJA_LIFE_RELEASE_DATE} as Xavora.
             </p>
           </div>
 

@@ -116,10 +116,10 @@ export const NaijaLifeWarningModal: React.FC<NaijaLifeWarningModalProps> = ({
                   <AlertTriangle className="w-4 h-4 text-[#FF5500] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <h4 className="text-sm font-semibold text-white">
-                      1. Incomplete Early Access Build
+                      1. Public Demo Preview Only
                     </h4>
                     <p className="text-xs text-zinc-400 leading-relaxed">
-                      This is an early preview and the game is still incomplete. Expect missing areas, placeholder assets, and bugs as development continues.
+                      The link on this site is a demo build. The <strong>full game is already ready</strong>—currently private to Apex Syndicate only until public launch.
                     </p>
                   </div>
                 </div>
@@ -140,10 +140,10 @@ export const NaijaLifeWarningModal: React.FC<NaijaLifeWarningModalProps> = ({
                   <Compass className="w-4 h-4 text-[#FF5500] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <h4 className="text-sm font-semibold text-white">
-                      3. Full Release {NAIJA_LIFE_RELEASE_DATE} &amp; Map Rework
+                      3. Map Rework Complete · Public Release {NAIJA_LIFE_RELEASE_DATE}
                     </h4>
                     <p className="text-xs text-zinc-400 leading-relaxed">
-                      Core systems will evolve for full release on <strong>{NAIJA_LIFE_RELEASE_DATE}</strong>—when the map design receives a complete rework and the title officially transitions to <strong>Xavora</strong>.
+                      The full map rework is finished. The complete game unlocks for the public on <strong>{NAIJA_LIFE_RELEASE_DATE}</strong>, when the title officially transitions to <strong>Xavora</strong>.
                     </p>
                   </div>
                 </div>

@@ -20,6 +20,7 @@ import { DownloadModal } from './components/DownloadModal';
 import { AnimatedBackground } from './components/AnimatedBackground';
 import { ApexEditorFullscreenLauncher } from './components/ApexEditorFullscreenLauncher';
 import { SiteIntro } from './components/SiteIntro';
+import { AuthModal, AuthMode } from './components/AuthModal';
 import { motion, AnimatePresence } from 'motion/react';
 import { FileText } from 'lucide-react';
 
@@ -55,6 +56,14 @@ export default function App() {
   // Download Request Modal State
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+  // Linked Account Modal State
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<AuthMode>('login');
+  const handleOpenAuthModal = useCallback((mode: AuthMode = 'login') => {
+    setAuthMode(mode);
+    setIsAuthModalOpen(true);
+  }, []);
 
   // Fetch Public Data with Resilient Real-Time Global Synchronization
   const fetchPublicData = async () => {
@@ -236,6 +245,7 @@ export default function App() {
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           openAdminModal={handleOpenAdminPortal}
+          openAuthModal={handleOpenAuthModal}
           isAdminLoggedIn={!!adminToken}
           customTabs={ownerSettings?.customTabs}
         />
@@ -255,6 +265,7 @@ export default function App() {
               <Home
                 setActiveTab={setActiveTab}
                 openDownloadModal={handleOpenDownloadModal}
+                openAuthModal={handleOpenAuthModal}
                 launchPricing={launchPricing}
                 products={products}
               />
@@ -350,7 +361,11 @@ export default function App() {
 
       {/* Footer */}
       {activeTab !== 'admin' && (
-        <Footer setActiveTab={setActiveTab} openAdminModal={handleOpenAdminPortal} />
+        <Footer
+          setActiveTab={setActiveTab}
+          openAdminModal={handleOpenAdminPortal}
+          openAuthModal={handleOpenAuthModal}
+        />
       )}
 
       {/* Customer Download Modal */}
@@ -360,6 +375,13 @@ export default function App() {
         product={selectedProduct}
         launchPricing={launchPricing}
         paymentSettings={paymentSettings}
+      />
+
+      {/* Linked Account Auth Modal */}
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        initialMode={authMode}
+        onClose={() => setIsAuthModalOpen(false)}
       />
 
       {/* Owner Admin Login Modal */}

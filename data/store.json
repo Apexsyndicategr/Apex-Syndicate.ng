@@ -115,7 +115,7 @@
         "/images/naija_travel_hub.jpg"
       ],
       "whatsNew": [
-        "Playable early access web demo is live! Official full release on January 16, 2027, when the game evolves into Xavora."
+        "Map rework is done and the full game is ready (private to Apex Syndicate only)! Play the demo here ahead of public release on January 16, 2027, when the game becomes Xavora."
       ]
     },
     {
@@ -199,12 +199,12 @@
         "title": "NAIJA LIFE: EARLY ACCESS DEMO IS OUT!",
         "category": "Naija Life",
         "date": "2026-10-21",
-        "description": "Play the early access alpha build of Naija Life directly in your web browser! Experience the open-world Nigeria simulation across all 36 states and international travel (\"Japa\"). Playable on all devices — PC, mobile, and tablet browsers. Map design and urban grid systems are getting a complete full-production rework.",
+        "description": "The Naija Life map rework is complete and the full game is finished—currently held privately by Apex Syndicate only. The build playable on this site is a free demo across all devices (PC, mobile, and tablet). The full game launches publicly on January 16, 2027 as Xavora.",
         "images": [
           "/images/naija_life_hero.jpg",
           "/images/naija_travel_hub.jpg"
         ],
-        "statusTag": "EARLY ACCESS DEMO LIVE"
+        "statusTag": "DEMO LIVE · FULL GAME READY"
       },
       {
         "id": "update-demo-out-now",
@@ -250,7 +250,7 @@
         "id": "pic-naija-life-demo",
         "url": "/images/naija_life_hero.jpg",
         "title": "NAIJA LIFE: EARLY ACCESS DEMO IS OUT!",
-        "caption": "Playable early access alpha web build is live now at naijalife-rpg.vercel.app! Works on all devices — PC, mobile, and tablet.",
+        "caption": "Demo live now at naijalife-rpg.vercel.app (all devices supported). Map rework is done and the full game is ready internally—releasing publicly Jan 16, 2027 as Xavora.",
         "category": "Naija Life",
         "createdAt": "Live Now"
       },

@@ -4,9 +4,10 @@ import { ApexLogo } from './ApexLogo';
 interface FooterProps {
   setActiveTab: (tab: string) => void;
   openAdminModal: () => void;
+  openAuthModal?: (mode?: 'login' | 'signup') => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
+export const Footer: React.FC<FooterProps> = ({ setActiveTab, openAuthModal }) => {
   const navigate = (tab: string) => {
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -117,6 +118,17 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                   Notifications & Requests
                 </button>
               </li>
+              {openAuthModal && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('login')}
+                    className="text-[#FF5500] hover:text-[#FF7A33] font-medium transition-colors cursor-pointer"
+                  >
+                    Sign In / Linked Account
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
 

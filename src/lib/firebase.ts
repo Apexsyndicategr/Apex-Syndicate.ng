@@ -2,8 +2,7 @@ import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getAuth, type Auth } from 'firebase/auth';
 import {
   getFirestore,
-  doc,
-  getDocFromServer,
+  initializeFirestore,
   type Firestore,
 } from 'firebase/firestore';
 
@@ -17,14 +16,23 @@ export interface FirebaseClientConfig {
   firestoreDatabaseId?: string;
 }
 
+function cleanEnvValue(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().replace(/^["']|["']$/g, '').trim();
+}
+
+const rawDbId = cleanEnvValue(import.meta.env.VITE_FIREBASE_DATABASE_ID);
+const normalizedDbId =
+  rawDbId && rawDbId !== '(default)' && rawDbId !== 'default' ? rawDbId : undefined;
+
 const envConfig: FirebaseClientConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
-  firestoreDatabaseId: import.meta.env.VITE_FIREBASE_DATABASE_ID || '',
+  apiKey: cleanEnvValue(import.meta.env.VITE_FIREBASE_API_KEY),
+  authDomain: cleanEnvValue(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN),
+  projectId: cleanEnvValue(import.meta.env.VITE_FIREBASE_PROJECT_ID),
+  storageBucket: cleanEnvValue(import.meta.env.VITE_FIREBASE_STORAGE_BUCKET),
+  messagingSenderId: cleanEnvValue(import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID),
+  appId: cleanEnvValue(import.meta.env.VITE_FIREBASE_APP_ID),
+  firestoreDatabaseId: normalizedDbId,
 };
 
 export const isFirebaseConfigured: boolean = Boolean(
@@ -36,11 +44,23 @@ let auth: Auth | null = null;
 let db: Firestore | null = null;
 
 if (isFirebaseConfigured) {
-  app = getApps().length > 0 ? getApps()[0] : initializeApp(envConfig);
+  const alreadyInitialized = getApps().length > 0;
+  app = alreadyInitialized ? getApps()[0] : initializeApp(envConfig);
   auth = getAuth(app);
-  db = envConfig.firestoreDatabaseId
-    ? getFirestore(app, envConfig.firestoreDatabaseId)
-    : getFirestore(app);
+
+  // Use auto-detected long polling so Cloud Firestore connects reliably
+  // inside embedded preview iframes and restrictive networks.
+  if (alreadyInitialized) {
+    db = normalizedDbId ? getFirestore(app, normalizedDbId) : getFirestore(app);
+  } else {
+    try {
+      db = normalizedDbId
+        ? initializeFirestore(app, { experimentalAutoDetectLongPolling: true }, normalizedDbId)
+        : initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+    } catch {
+      db = normalizedDbId ? getFirestore(app, normalizedDbId) : getFirestore(app);
+    }
+  }
 }
 
 export { app, auth, db };
@@ -96,19 +116,4 @@ export function handleFirestoreError(
   };
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
-}
-
-export async function testConnection(): Promise<void> {
-  if (!db) return;
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
-}
-
-if (isFirebaseConfigured) {
-  testConnection();
 }

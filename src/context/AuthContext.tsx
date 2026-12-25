@@ -11,10 +11,8 @@ import {
 } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import {
-  OperationType,
   auth,
   db,
-  handleFirestoreError,
   isFirebaseConfigured,
 } from '../lib/firebase';
 
@@ -102,7 +100,10 @@ async function syncUserProfile(firebaseUser: User, explicitName?: string): Promi
     }
     return baseProfile;
   } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, userDocPath);
+    // Do not block Firebase Auth sign-in if Firestore isn't enabled/reachable yet.
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn(`Firestore profile sync skipped (${userDocPath}):`, message);
+    return baseProfile;
   }
 }
 
